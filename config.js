@@ -5,7 +5,7 @@ const CONFIG = {
   whatsapp: "51991265515",        // WhatsApp de pedidos (+51 991 265 515)
   whatsappVisible: "+51 991 265 515",
   yape: "991265515",
-  yapeTitular: "Yoselyn Nuñes",
+  yapeTitular: "Yoselyn Núñez",
   ciudad: "Cajamarca, Perú",
   envios: "Envíos a nivel nacional"
 };

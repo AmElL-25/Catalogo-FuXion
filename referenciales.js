@@ -1,7 +1,7 @@
 // Imágenes referenciales (persona/contexto) en el mismo orden que DATOS en products.js
 const REFERENCIALES = [
   "assets/ref/rexet.svg",
-  "assets/ref/rexet.svg",
+  "assets/ref/rexet-mini.svg",
   "assets/ref/liquid-fiber.svg",
   "assets/ref/flora-liv.svg",
   "assets/ref/prunex.svg",

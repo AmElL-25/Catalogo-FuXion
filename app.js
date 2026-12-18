@@ -146,13 +146,32 @@ function cerrar(){$("#overlay").hidden=true;document.body.style.overflow="";
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")cerrar()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#overlay").hidden)cerrar()});
 
+// Recomendaciones puntuales: misma línea, sin el propio ni su misma
+// presentación base (Mini/pote/sabor), empezando después del producto
+// en el orden de la línea para que no salgan siempre los mismos cuatro.
+const baseProd=p=>norm(p.nombre.split("·")[0])
+  .replace(/\bmini\b/g,"").replace(/vainilla y canela|chocolate con avellanas/g,"")
+  .replace(/crema .*/,"").replace(/\bspray\b/g,"").replace(/\s+/g," ").trim();
+function recomendados(p){
+  const linea=PRODUCTOS.filter(x=>x.cat===p.cat);
+  const i=linea.findIndex(x=>x.id===p.id);
+  const orden=[...linea.slice(i+1),...linea.slice(0,i)];
+  const vistas=new Set([baseProd(p)]), out=[];
+  for(const x of orden){
+    const b=baseProd(x);
+    if(vistas.has(b)) continue;
+    vistas.add(b); out.push(x);
+    if(out.length===4) break;
+  }
+  return out;
+}
 function verProducto(p){
   history.replaceState(null,"",(vistaLinea===-1?"?":"?linea="+LINEA_SLUGS[vistaLinea]+"&")+"ver="+p.slug);
   let cant=carrito[p.id]?.cant||1;
-  const rel=PRODUCTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  const rel=recomendados(p);
   abrir(`<div data-linea="${p.cat}">
     <div class="detalle-top">
-      <div class="detalle-hero${esMarco(p)?" marco":""}">
+      <div class="detalle-hero${esMarco(p)?" marco":""}" data-prod="${p.id}">
         <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" ${respaldo(p)}>
         <span class="detalle-linea-tag">${esc(p.categoria)}</span>
         <figure class="detalle-exacta"><img src="${fotoProd(p)}" alt="Foto del producto ${esc(p.nombre)}">
@@ -163,12 +182,10 @@ function verProducto(p){
         <h2>${esc(p.nombre)}</h2>
         <p class="detalle-pres">${esc(p.presentacion)}</p>
         <div class="detalle-precio"><strong>${soles(p.precio)}</strong><span>Precio en soles</span></div>
-        <div class="detalle-datos">
-          <div><small>Presentación</small><b>${esc(p.presentacion)}</b></div>
-          <div><small>Entrega</small><b>Cajamarca · Envíos a nivel nacional</b></div>
-          <div><small>Pedido</small><b>Por WhatsApp, directo con Yoss</b></div>
-          <div><small>Pago</small><b>Yape, al confirmar tu pedido</b></div>
-        </div>
+        <ul class="detalle-datos2">
+          <li>Cajamarca · Envíos a nivel nacional</li>
+          <li>Pedido por WhatsApp · Yape al confirmar</li>
+        </ul>
         <label class="f">Comentario (opcional)<input id="notaProd" placeholder="Ej.: es para regalo, lo necesito esta semana…" value="${esc(carrito[p.id]?.nota||"")}"></label>
         <div class="cant-fila">
           <div class="stepper"><button id="mMenos" aria-label="Quitar uno">−</button><b id="mCant">${cant}</b><button id="mMas" aria-label="Agregar uno">+</button></div>
@@ -176,13 +193,21 @@ function verProducto(p){
         </div>
         <div class="detalle-acciones">
           <button class="agregar" id="mAgregar">Agregar al pedido</button>
-          <button class="btn-enlace" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg><span>Copiar enlace de este producto</span></button>
+          <button class="btn-enlace" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg><span>Copiar enlace</span></button>
         </div>
         <p class="detalle-nota">La foto grande es referencial; el producto que recibes es el de la tarjeta blanca. Disponibilidad y costo de envío se confirman por WhatsApp antes de pagar.</p>
       </div>
     </div>
-    ${rel.length?`<div class="detalle-rel"><h3>De la misma <em>línea</em></h3>
-      <div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><span class="rel-foto"><img src="${fotoProd(r)}" alt="" loading="lazy"></span><b>${esc(r.nombre)}</b><span>${soles(r.precio)}</span></button>`).join("")}</div></div>`:""}
+    ${rel.length?`<div class="detalle-rel"><h3>Combina con <small>· ${esc(p.categoria)}</small></h3>
+      <div class="rel">${rel.map(r=>`<article class="rel-card">
+        <button class="rel-abrir" data-rel="${r.id}" aria-label="Ver ${esc(r.nombre)}">
+          <span class="rel-foto"><img src="${fotoProd(r)}" alt="" loading="lazy"></span>
+          <b>${esc(r.nombre.split("·")[0].trim())}</b>
+          <small>${esc(r.nombre.split("·")[1]?.trim()||r.presentacion)}</small>
+        </button>
+        <div class="rel-pie"><span>${soles(r.precio)}</span>
+          <button class="rel-add" data-rel-add="${r.id}" aria-label="Agregar ${esc(r.nombre)} al pedido">${carrito[r.id]?"✓":"+"}</button></div>
+      </article>`).join("")}</div></div>`:""}
   </div>`,"detalle-modal");
   const upd=()=>{$("#mCant").textContent=cant;$("#mSub").textContent=soles(p.precio*cant)};
   $("#mMenos").onclick=()=>{cant=Math.max(1,cant-1);upd()};
@@ -190,6 +215,11 @@ function verProducto(p){
   $("#mAgregar").onclick=()=>{setCant(p.id,cant,$("#notaProd").value.trim());cerrar()};
   $("#compartir").onclick=async e=>{const t=e.currentTarget.querySelector("span");try{await navigator.clipboard.writeText(location.href);t.textContent="¡Enlace copiado!"}catch(_){t.textContent=location.href}};
   document.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>verProducto(PRODUCTOS[b.dataset.rel]));
+  document.querySelectorAll("[data-rel-add]").forEach(b=>b.onclick=()=>{
+    const id=+b.dataset.relAdd;
+    setCant(id,(carrito[id]?.cant||0)+1);
+    b.textContent="✓"; b.classList.add("ok");
+  });
 }
 function verPagar(){
   abrir(`<div class="modal-cuerpo">
