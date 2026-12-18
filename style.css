@@ -978,3 +978,27 @@ body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23
   .detalle-hero[data-prod="41"] .detalle-exacta{width:164px;right:14px;bottom:14px}
   .detalle-hero[data-prod="41"] .detalle-exacta img{height:138px}
 }
+
+/* ============================================================
+   V8 · Textos seguros: identidad Yoss primero, logo referencial,
+   pie legal, Cómo comprar, Libro de Reclamaciones, privacidad
+   ============================================================ */
+.logo-fuxion-hero{height:17px;opacity:.92}
+.logo-fuxion{height:11.5px}
+.hero .loc{max-width:460px;line-height:1.6}
+.footer-legal{border-top:1px solid rgba(255,255,255,.1);max-width:var(--ancho);margin:auto;
+  padding:24px clamp(18px,4vw,40px) 4px;display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
+.footer-legal p{font-size:12.5px;line-height:1.7;color:#93b8a1;margin:0}
+footer .footer-libro{margin-top:8px;padding:11px 14px!important;border:1.5px solid rgba(143,230,179,.5);
+  border-radius:12px;color:#dff5e6!important;text-align:center}
+footer .footer-libro:hover{border-color:#8fe6b3}
+#footerDatos p{margin:0}
+.terminos{display:grid;gap:11px;margin:20px 0}
+.terminos p{margin:0;font-size:14px;line-height:1.65;color:#33413a}
+.terminos b{color:var(--verde-900,#07351f)}
+.privacidad{font-size:12px;line-height:1.6;color:var(--gris,#66736b);margin:12px 0 0;
+  background:#f2f6f3;border:1px solid #dfe9e1;border-radius:12px;padding:11px 13px}
+@media(max-width:767px){
+  .logo-fuxion-hero{height:14px}
+  .footer-legal{grid-template-columns:1fr;gap:12px}
+}

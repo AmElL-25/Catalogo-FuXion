@@ -186,7 +186,7 @@ function verProducto(p){
           ${desc.larga?`<p>${esc(desc.larga)}</p>`:""}
           ${desc.ingredientes?`<p><b>Ingredientes:</b> ${esc(desc.ingredientes)}</p>`:""}
           ${desc.uso?`<p><b>Cómo se usa:</b> ${esc(desc.uso)}</p>`:""}
-          <p class="detalle-salud">Producto nutricional, no es un medicamento. Si estás en tratamiento, consulta a tu médico.</p>
+          <p class="detalle-salud">Alimento funcional. No es un medicamento y no cura, trata ni previene enfermedades. Si estás en tratamiento, estás embarazada o tienes una condición de salud, consulta a tu médico. Revisa ingredientes y registro sanitario en el envase.</p>
         </div>`:""}
         <div class="detalle-precio"><strong>${soles(p.precio)}</strong><span>Precio en soles</span></div>
         <ul class="detalle-datos2">
@@ -251,7 +251,7 @@ function verPagar(){
       <button class="btn verde" id="copiarYape" style="width:100%">Copiar número de Yape</button>
       <a class="btn wa-btn" target="_blank" rel="noopener" href="${waLink(`Hola Yoss, ya pagué por Yape al ${CONFIG.yape} (${CONFIG.yapeTitular}). Te envío la captura de mi pedido FuXion.`)}">Ya pagué · Avisar por WhatsApp</a>
     </div>
-    <p class="aviso" style="margin-top:18px">Precios en soles (S/). Disponibilidad y costo de envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea.</p>
+    <p class="aviso" style="margin-top:18px">Precios al público en soles. El envío se calcula y se confirma antes de pagar; no se cobra ningún cargo no informado. Disponibilidad sujeta a confirmación.</p>
   </div>`);
   $("#copiarYape").onclick=async e=>{try{await navigator.clipboard.writeText(CONFIG.yape);e.target.textContent="¡Número copiado!"}catch(_){}};
 }
@@ -286,7 +286,8 @@ function verCarrito(){
     </fieldset>
     <div class="total"><span>Subtotal</span><span>${soles(total())}</span></div>
     <div class="total grande"><span>Total (sin envío)</span><span>${soles(total())}</span></div>
-    <p class="aviso">Precios en soles (S/). Disponibilidad y envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea. Pago por Yape ${CONFIG.yape} (${esc(CONFIG.yapeTitular)}) cuando Yoss confirme tu pedido.</p>
+    <p class="aviso">Precios al público en soles. El envío se calcula y se confirma antes de pagar; no se cobra ningún cargo no informado. Disponibilidad sujeta a confirmación. Pago por Yape ${CONFIG.yape} (${esc(CONFIG.yapeTitular)}) cuando Yoss confirme tu pedido.</p>
+    <p class="privacidad">Usaremos tu nombre, WhatsApp y dirección solo para atender y entregar tu pedido. Puedes pedir acceso, corrección o eliminación escribiéndonos al WhatsApp.</p>
     <p class="error" id="error"></p>
     <button class="btn wa-btn" id="enviar" style="padding:18px;font-size:16px">Enviar por WhatsApp</button></div>`);
   document.querySelectorAll("[data-cmas]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.cmas,carrito[b.dataset.cmas].cant+1);verCarrito()});
@@ -314,11 +315,94 @@ function verCarrito(){
     window.open(waLink(msg),"_blank");
   };
 }
+
+// ---- Cómo comprar (términos cortos) y Libro de Reclamaciones ----
+function verComprar(){
+  abrir(`<div class="modal-cuerpo">
+    <p class="kicker">Simple y claro</p>
+    <h2>Cómo <em>comprar</em></h2>
+    <ol class="pago-pasos">
+      <li><strong>Eliges</strong> tus productos aquí y los agregas a tu pedido.</li>
+      <li><strong>Lo envías por WhatsApp</strong> con tu nombre. No pagas nada todavía.</li>
+      <li><strong>Te confirmamos</strong> disponibilidad, costo de envío y el total antes de pagar. No se cobra ningún cargo no informado.</li>
+      <li><strong>Pagas por Yape ${CONFIG.yape}</strong>, a nombre de ${esc(CONFIG.yapeTitular)}, y nos mandas la captura.</li>
+      <li><strong>Lo recibes:</strong> recoges en Cajamarca o te lo enviamos a cualquier parte del Perú.</li>
+    </ol>
+    <div class="terminos">
+      <p><b>Precios.</b> Precios al público en soles${CONFIG.preciosIncluyenImpuestos?", incluyen impuestos":""}. El envío se calcula y se confirma antes de pagar. Disponibilidad sujeta a confirmación.</p>
+      <p><b>Producto original y sellado.</b> Recibes el producto en su envase original, cerrado, con su etiqueta y registro sanitario en el envase. La foto grande de cada ficha es referencial.</p>
+      <p><b>Si algo sale mal.</b> Si tu producto llega dañado o no es el que pediste, escríbenos por WhatsApp apenas lo recibas, con una foto, y lo resolvemos contigo.</p>
+      <p><b>Quién te vende.</b> Este es el catálogo personal de Yoselyn Núñez, a título personal, en Cajamarca, Perú. No es la página oficial de FuXion Biotech S.A.C. WhatsApp ${esc(CONFIG.whatsappVisible)}.</p>
+      <p><b>Salud.</b> Alimentos funcionales. No son medicamentos y no curan, tratan ni previenen enfermedades. Si estás en tratamiento, estás embarazada o tienes una condición de salud, consulta a tu médico.</p>
+      <p><b>Tus datos.</b> Usaremos tu nombre, WhatsApp y dirección solo para atender y entregar tu pedido. Puedes pedir acceso, corrección o eliminación escribiéndonos al WhatsApp.</p>
+    </div>
+    <div class="detalle-acciones">
+      <button class="btn verde" id="comprarVer" style="width:100%">Ver productos</button>
+      <button class="btn suave" id="comprarLibro" style="width:100%">Libro de Reclamaciones</button>
+    </div>
+  </div>`);
+  $("#comprarVer").onclick=()=>{cerrar();$("#categorias").scrollIntoView({behavior:"smooth"})};
+  $("#comprarLibro").onclick=verReclamo;
+}
+function verReclamo(){
+  abrir(`<div class="modal-cuerpo">
+    <p class="kicker">Te escuchamos</p>
+    <h2>Libro de <em>Reclamaciones</em></h2>
+    <p class="muted">Cuéntanos qué pasó. Tu reclamo o queja llega directo al WhatsApp de Yoss, te confirmamos que lo recibimos y te respondemos por ese mismo medio. Guarda la conversación como constancia.</p>
+    <fieldset><legend>¿Qué quieres registrar?</legend>
+      <div class="radio">
+        <label><input type="radio" name="tipoReclamo" value="Reclamo" checked> Reclamo<br><small class="muted">El producto o la entrega no fue como se ofreció</small></label>
+        <label><input type="radio" name="tipoReclamo" value="Queja" > Queja<br><small class="muted">Disconformidad con la atención</small></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Tus datos</legend>
+      <label class="f">Nombre completo *<input id="rNombre" autocomplete="name"></label>
+      <label class="f">WhatsApp o correo de contacto *<input id="rContacto" autocomplete="tel" placeholder="9xx xxx xxx"></label>
+      <label class="f">Producto o pedido (si aplica)<input id="rProducto" placeholder="Ej.: Prunex1, pedido del martes"></label>
+      <label class="f">¿Qué pasó? *<textarea id="rDetalle" rows="4" placeholder="Cuéntanos con tus palabras, y qué solución esperas"></textarea></label>
+    </fieldset>
+    <p class="privacidad">Usaremos estos datos solo para atender tu reclamo o queja. Puedes pedir acceso, corrección o eliminación escribiéndonos al WhatsApp.</p>
+    <p class="error" id="rError"></p>
+    <button class="btn wa-btn" id="rEnviar" style="padding:18px;font-size:16px">Enviar por WhatsApp</button>
+  </div>`);
+  $("#rEnviar").onclick=()=>{
+    const nombre=$("#rNombre").value.trim(), contacto=$("#rContacto").value.trim(), detalle=$("#rDetalle").value.trim();
+    const err=$("#rError");
+    if(!nombre){err.textContent="Escribe tu nombre completo.";$("#rNombre").focus();return;}
+    if(!contacto){err.textContent="Escribe un WhatsApp o correo para responderte.";$("#rContacto").focus();return;}
+    if(!detalle){err.textContent="Cuéntanos qué pasó.";$("#rDetalle").focus();return;}
+    const tipo=document.querySelector("input[name=tipoReclamo]:checked").value;
+    const fecha=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
+    let msg=`LIBRO DE RECLAMACIONES — Catálogo personal de Yoselyn Núñez\n\nTipo: ${tipo}\nFecha: ${fecha}\nNombre: ${nombre}\nContacto: ${contacto}`;
+    if($("#rProducto").value.trim()) msg+=`\nProducto o pedido: ${$("#rProducto").value.trim()}`;
+    msg+=`\n\nDetalle:\n${detalle}\n\nPor favor, confirmen que lo recibieron y respóndanme por este medio.`;
+    window.open(waLink(msg),"_blank");
+  };
+}
+// Datos legales condicionales: solo se muestran si config.js los trae de verdad
+(function(){
+  const lineas=[];
+  if(CONFIG.codigoEmprendedora) lineas.push(`Emprendedora Independiente FuXion · Código ${esc(CONFIG.codigoEmprendedora)}`);
+  if(CONFIG.ruc) lineas.push(`RUC ${esc(CONFIG.ruc)}`);
+  if(CONFIG.correo) lineas.push(`<a href="mailto:${esc(CONFIG.correo)}">${esc(CONFIG.correo)}</a>`);
+  if(CONFIG.replicadora) lineas.push(`<a href="${esc(CONFIG.replicadora)}" target="_blank" rel="noopener">Mi tienda replicadora oficial</a>`);
+  if(lineas.length) $("#footerDatos").innerHTML="<p>"+lineas.join("<br>")+"</p>";
+  if(CONFIG.preciosIncluyenImpuestos) $("#footerPrecios").textContent=$("#footerPrecios").textContent.replace("en soles.","en soles, incluyen impuestos.");
+  // Dominio libre: canonical y compartir siguen el dominio que se esté usando,
+  // sin ninguna URL fija en el código.
+  const base=location.origin+location.pathname;
+  const can=document.createElement("link"); can.rel="canonical"; can.href=base; document.head.appendChild(can);
+  const og=document.createElement("meta"); og.setAttribute("property","og:url"); og.content=base; document.head.appendChild(og);
+  const img=document.querySelector('meta[property="og:image"]'); if(img) img.content=new URL(img.getAttribute("content"),location.href).href;
+})();
+
 // ---- Eventos ----
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-ir-linea],[data-volver]"); if(!t) return;
+  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-comprar],[data-reclamo],[data-ir-linea],[data-volver]"); if(!t) return;
   if(t.hasAttribute("data-volver")){irInicio(true,true);return;}
   if(t.dataset.irLinea!==undefined){irLinea(+t.dataset.irLinea);return;}
+  if(t.hasAttribute("data-comprar")){e.preventDefault();verComprar();return;}
+  if(t.hasAttribute("data-reclamo")){e.preventDefault();verReclamo();return;}
   if(t.dataset.pagar!==undefined&&t.hasAttribute("data-pagar")){e.preventDefault();verPagar();return;}
   if(t.dataset.cat!==undefined){const c=+t.dataset.cat; c===-1?irInicio(true,true):irLinea(c); return;}
   if(t.dataset.add!==undefined){setCant(+t.dataset.add,1);return;}

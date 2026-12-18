@@ -70,7 +70,7 @@ const DESCRIPCIONES = {
  },
  "vitaenergia": {
   "corta": "Bebida multivitamínica sabor a maíz morado con minerales y fibra prebiótica. Un refuerzo nutritivo para tus jornadas largas.",
-  "larga": "Mezcla aminoácidos, vitaminas, minerales, acai, camu camu y luteína de marigold. Ayuda a disminuir la sensación de cansancio, a apoyar el aprovechamiento de las proteínas y a aportar antioxidantes a tu día.",
+  "larga": "Mezcla aminoácidos, vitaminas, minerales, acai, camu camu y luteína de marigold. Ayuda a apoyar tu energía diaria, a apoyar el aprovechamiento de las proteínas y a aportar antioxidantes a tu día.",
   "ingredientes": "Aminoácidos, vitaminas, minerales, fibra prebiótica, antocianina de maíz morado, acai berry, camu camu, luteína (extracto de marigold)",
   "uso": ""
  },
@@ -81,7 +81,7 @@ const DESCRIPCIONES = {
   "uso": ""
  },
  "vera": {
-  "corta": "Bebida herbal con aloe vera y beta glucanos para apoyar tus defensas naturales. Un aliado diario para mantenerte protegido.",
+  "corta": "Bebida herbal con aloe vera y beta glucanos para apoyar tus defensas naturales. Un aliado para tu rutina diaria.",
   "larga": "Combina aloe vera, hoja de oliva y amalaki, fuente de vitamina C, con aminoácidos como glicina y L-glutamina. Ayuda a mantener activo el sistema inmunológico y a aportar antioxidantes frente al daño oxidativo.",
   "ingredientes": "Extracto de aloe vera, beta glucanos, mix de aminoácidos (N-acetilcisteína, glicina, L-glutamina), extracto de hoja de oliva, amalaki (vitamina C)",
   "uso": ""
@@ -124,19 +124,19 @@ const DESCRIPCIONES = {
  },
  "cafe-fit": {
   "corta": "Café gourmet tostado con extracto de café verde, ideal para una dieta baja en calorías. Tu café de siempre, con un plus.",
-  "larga": "Los ácidos clorogénicos del café verde se asocian al metabolismo de la glucosa y la grasa. Junto a una dieta balanceada y ejercicio, ayuda a apoyar un programa de control de peso y a reducir la sensación de cansancio y apetito.",
+  "larga": "Los ácidos clorogénicos del café verde se asocian al metabolismo de la glucosa y la grasa. Junto a una dieta balanceada y ejercicio, ayuda a apoyar un programa de control de peso y a apoyar tu energía y la sensación de saciedad.",
   "ingredientes": "Café tostado liofilizado, extracto de café verde",
   "uso": ""
  },
  "cafe-fit-cappuccino": {
   "corta": "Cappuccino gourmet con café verde y crema baja en calorías. Cremoso y pensado para acompañar tu control de medidas.",
-  "larga": "Combina café tostado, café verde Svetol®, leche descremada y crema para café. Junto a una dieta balanceada y ejercicio, ayuda a apoyar tu programa de peso y a disminuir la sensación de fatiga y apetito.",
+  "larga": "Combina café tostado, café verde Svetol®, leche descremada y crema para café. Junto a una dieta balanceada y ejercicio, ayuda a apoyar tu programa de peso y a apoyar tu energía y la sensación de saciedad.",
   "ingredientes": "Café tostado liofilizado, café verde (Svetol®), leche descremada, crema para café",
   "uso": ""
  },
  "matcha-pep-t": {
   "corta": "Bebida de matcha y chía con péptidos bioactivos y fibra, para tomar antes de comer. Pensada para ayudarte a sentirte más satisfecho.",
-  "larga": "Su fórmula con péptidos de colágeno, fibra, chía y cromo busca apoyar la sensación natural de saciedad y de llenura al comer. También ayuda a mantener normales los niveles de glucosa, dentro de una dieta balanceada y con ejercicio.",
+  "larga": "Su fórmula con péptidos de colágeno, fibra, chía y cromo busca apoyar la sensación natural de saciedad y de llenura al comer. Se disfruta dentro de una dieta balanceada y con ejercicio.",
   "ingredientes": "Colágeno hidrolizado (péptidos de proteína de colágeno - Nextida® GC), fibra de maíz, crema de coco, mix de té matcha y chía, isomaltulosa (disacáridos obtenidos de la betarraga - Palatinose™), tapioca, saborizantes naturales (crema caramelo y leche de coco), espesante (goma xantana), antiaglutinante (dióxido de silicio), estevia (glicósidos de esteviol de Stevia rebaudiana Bertoni - edulcorante), emulsionante (lecitina de girasol), cromo",
   "uso": "Mézclalo con 180 ml de agua fría (si deseas, un chorro de leche fresca o bebida de almendra, soya o coco). Tómalo de 30 a 60 min antes de tus comidas."
  },
@@ -166,7 +166,7 @@ const DESCRIPCIONES = {
  },
  "protein-xoup": {
   "corta": "Sopas instantáneas con proteína vegetal para una comida ligera y saciante. En espárragos y alcachofa, brócoli parmesano o crema criolla.",
-  "larga": "La proteína vegetal Bioprotein Active se potencia con Slendesta®, péptido de la papa asociado a la sensación de saciedad, y CLA. Junto a una dieta balanceada y ejercicio, ayuda a nutrirte, a apoyar tu metabolismo y a controlar el hambre entre comidas.",
+  "larga": "La proteína vegetal Bioprotein Active se potencia con Slendesta®, péptido de la papa asociado a la sensación de saciedad, y CLA. Junto a una dieta balanceada y ejercicio, ayuda a nutrirte, a apoyar tu metabolismo y la sensación de saciedad entre comidas.",
   "ingredientes": "Bioprotein Active® (proteína de arveja, de quinua germinada, de arroz germinado, de algas), Slendesta® (péptido extraído de la papa), CLA (ácido linoléico conjugado), mix de minerales (hierro, zinc, magnesio)",
   "uso": ""
  },
@@ -185,7 +185,7 @@ const DESCRIPCIONES = {
  "golden-flx": {
   "corta": "Té de especias con cúrcuma y leche de coco que apoya la flexibilidad y movilidad de las articulaciones.",
   "ingredientes": "Extracto de cúrcuma, jengibre, cardamomo, leche de coco, pimienta negra, canela.",
-  "larga": "Bebida cálida de cúrcuma orgánica certificada con jengibre, cardamomo, pimienta negra, canela y leche de coco. Sus curcuminoides y especias aportan antioxidantes y ayudan a mantener articulaciones flexibles y cómodas en la actividad diaria y el ejercicio.",
+  "larga": "Bebida cálida de cúrcuma con jengibre, cardamomo, pimienta negra, canela y leche de coco. Sus curcuminoides y especias aportan antioxidantes y ayudan a mantener articulaciones flexibles y cómodas en la actividad diaria y el ejercicio.",
   "uso": ""
  },
  "limitlex-iq": {
