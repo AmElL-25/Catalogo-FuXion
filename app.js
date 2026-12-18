@@ -167,6 +167,7 @@ function verProducto(p){
   history.replaceState(null,"",(vistaLinea===-1?"?":"?linea="+LINEA_SLUGS[vistaLinea]+"&")+"ver="+p.slug);
   let cant=carrito[p.id]?.cant||1;
   const rel=recomendados(p);
+  const desc=descripcionDe(p);
   abrir(`<div data-linea="${p.cat}">
     <div class="detalle-top">
       <div class="detalle-hero${esMarco(p)?" marco":""}" data-prod="${p.id}">
@@ -179,6 +180,14 @@ function verProducto(p){
         <span class="detalle-chip"><i></i>FuXion · ${esc(p.categoria)}</span>
         <h2>${esc(p.nombre)}</h2>
         <p class="detalle-pres">${esc(p.presentacion)}</p>
+        ${desc?`<p class="detalle-desc">${esc(desc.corta)}</p>
+        <button class="btn-mas" id="verMas" aria-expanded="false">Ver más detalles <span aria-hidden="true">▾</span></button>
+        <div class="detalle-mas" id="masDetalles" hidden>
+          ${desc.larga?`<p>${esc(desc.larga)}</p>`:""}
+          ${desc.ingredientes?`<p><b>Ingredientes:</b> ${esc(desc.ingredientes)}</p>`:""}
+          ${desc.uso?`<p><b>Cómo se usa:</b> ${esc(desc.uso)}</p>`:""}
+          <p class="detalle-salud">Producto nutricional, no es un medicamento. Si estás en tratamiento, consulta a tu médico.</p>
+        </div>`:""}
         <div class="detalle-precio"><strong>${soles(p.precio)}</strong><span>Precio en soles</span></div>
         <ul class="detalle-datos2">
           <li>Cajamarca · Envíos a nivel nacional</li>
@@ -211,6 +220,11 @@ function verProducto(p){
   $("#mMenos").onclick=()=>{cant=Math.max(1,cant-1);upd()};
   $("#mMas").onclick=()=>{cant++;upd()};
   $("#mAgregar").onclick=()=>{setCant(p.id,cant,$("#notaProd").value.trim());cerrar()};
+  const vm=$("#verMas");
+  if(vm) vm.onclick=()=>{const m=$("#masDetalles");m.hidden=!m.hidden;
+    vm.setAttribute("aria-expanded",String(!m.hidden));
+    vm.innerHTML=m.hidden?'Ver más detalles <span aria-hidden="true">▾</span>':'Ver menos <span aria-hidden="true">▴</span>';
+    if(!m.hidden) m.scrollIntoView({block:"nearest",behavior:"smooth"});};
   $("#compartir").onclick=async e=>{const t=e.currentTarget.querySelector("span");try{await navigator.clipboard.writeText(location.href);t.textContent="¡Enlace copiado!"}catch(_){t.textContent=location.href}};
   document.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>verProducto(PRODUCTOS[b.dataset.rel]));
   document.querySelectorAll("[data-rel-add]").forEach(b=>b.onclick=()=>{

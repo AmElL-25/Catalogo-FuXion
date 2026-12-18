@@ -12,6 +12,7 @@ const FOTO_EXACTA = {
   23: "assets/prod/thermo-t3-mini.svg",
   43: "assets/prod/on-mini.svg",
   45: "assets/prod/no-stress-mini.svg",
+  41: "assets/prod/beauty-in.svg",
   52: "assets/prod/pre-sport.svg",
   53: "assets/prod/pre-sport.svg",
   54: "assets/prod/xtra-mile.svg",

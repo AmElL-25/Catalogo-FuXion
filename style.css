@@ -944,3 +944,37 @@ body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23
   .detalle-exacta{width:152px}
   .detalle-hero[data-prod="41"] .detalle-exacta{width:140px}
 }
+
+/* ============================================================
+   V7 · Descripción del producto + Beauty-In con aire
+   ============================================================ */
+.detalle-desc{font-size:15px;line-height:1.6;color:#33413a;margin:12px 0 0}
+.btn-mas{margin-top:10px;width:100%;min-height:50px;border:2px solid var(--c);background:#fff;
+  color:var(--c2);border-radius:15px;font-family:var(--texto);font-size:15.5px;font-weight:800;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.btn-mas:hover{background:var(--tinte)}
+.btn-mas span{font-size:17px;line-height:1}
+.detalle-mas{margin-top:10px;background:var(--tinte);border:1px solid var(--borde);
+  border-radius:16px;padding:15px 17px;display:grid;gap:10px}
+.detalle-mas[hidden]{display:none!important}
+.detalle-mas p{margin:0;font-size:14px;line-height:1.65;color:#33413a}
+.detalle-mas b{color:var(--c2)}
+.detalle-mas .detalle-salud{font-size:12px;color:var(--gris);border-top:1px solid var(--borde);padding-top:9px}
+/* Beauty-In: el primer plano llena todo, así que va COMPLETO en marco rosa
+   con aire abajo; la tarjeta del producto cae en ese aire, nunca en la cara. */
+.detalle-hero[data-prod="41"]{background:linear-gradient(170deg,#f7e3e1,#f0d2d6 55%,#e7bcc9)}
+.detalle-hero[data-prod="41"]>img{object-fit:contain;object-position:center top;
+  padding:38px 24px 196px;background:transparent}
+.detalle-hero[data-prod="41"] .detalle-exacta{left:auto;right:18px;bottom:18px;width:184px}
+.detalle-hero[data-prod="41"] .detalle-exacta img{aspect-ratio:auto;height:168px;object-fit:contain}
+@media(max-width:860px){
+  .detalle-hero[data-prod="41"]{min-height:470px}
+  .detalle-hero[data-prod="41"]>img{padding:36px 20px 190px}
+}
+@media(max-width:767px){
+  .detalle-desc{font-size:14.5px}
+  .detalle-hero[data-prod="41"]{min-height:440px}
+  .detalle-hero[data-prod="41"]>img{padding:34px 16px 178px}
+  .detalle-hero[data-prod="41"] .detalle-exacta{width:164px;right:14px;bottom:14px}
+  .detalle-hero[data-prod="41"] .detalle-exacta img{height:138px}
+}
