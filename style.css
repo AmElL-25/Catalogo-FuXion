@@ -767,3 +767,146 @@ html{scroll-padding-bottom:110px}
   .rel img{height:70px}
   .modal-cuerpo{padding:26px 20px 28px}
 }
+
+/* ============================================================
+   V5 · Simple para todas: portada corta, líneas compactas,
+   detalle un poco más ancho con referencial completa y el
+   producto dentro, sobre degradado. Fondo general por línea.
+   ============================================================ */
+
+/* ---- Portada compacta: los productos se ven casi de inmediato ---- */
+.hero{min-height:0;height:252px}
+.hero-in{padding:26px clamp(20px,4vw,48px)}
+.hero-identidad{margin:0 0 10px;gap:12px}
+.grande-perfil{width:58px;height:58px}
+.logo-fuxion-hero{height:22px}
+.hero h1{font-size:clamp(32px,3.6vw,46px)}
+.hero .sub{font-size:15px;margin-top:8px;max-width:440px;line-height:1.5}
+.hero-cta{margin-top:16px;gap:10px}
+.hero-cta .btn{padding:13px 22px;font-size:15px}
+.hero .loc{margin-top:12px;font-size:12.5px}
+.hero-foto{object-position:30% 18%}
+
+/* ---- Secciones con menos aire y títulos claros ---- */
+.seccion{padding:34px clamp(18px,4vw,40px) 4px}
+.seccion-cab{margin-bottom:18px}
+.seccion-cab h2{font-size:clamp(26px,3vw,36px)}
+.seccion-sub{font-size:14.5px;margin-top:6px}
+.catalogo-sec{padding-top:30px}
+.cat{margin-top:36px}
+
+/* ---- Líneas compactas: foto chica + nombre + cantidad ---- */
+.lineas-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+.linea-card{height:108px;border-radius:20px;display:flex}
+.linea-card img{position:relative;inset:auto;width:128px;height:100%;flex:none;z-index:auto;
+  object-fit:cover;object-position:center 26%}
+.linea-card::after{display:none}
+.linea-card{background:linear-gradient(100deg,var(--tinte),#fff 82%);color:var(--tinta);
+  border:1.5px solid color-mix(in srgb,var(--c) 26%,#fff)}
+.linea-txt{position:static;flex:1;padding:14px 16px;align-items:center;min-width:0}
+.linea-txt h3{font-family:var(--texto);font-weight:800;font-size:16.5px;line-height:1.25;color:var(--c2)}
+.linea-txt small{color:var(--c);font-size:10px;margin-bottom:3px}
+.linea-flecha{background:var(--c);color:#fff;width:38px;height:38px}
+.linea-punto{top:10px;left:10px;padding:4px 9px;font-size:10px;z-index:2}
+
+/* ---- Buscador y botones grandes, obvios ---- */
+.search input{padding:15px 0;font-size:16.5px}
+.chip{padding:11px 17px;font-size:14px}
+.card h3{font-size:15.5px}
+.agregar{padding:14px;font-size:15px}
+.stepper button{width:50px;height:50px}
+#barraPedido{padding:19px 22px;font-size:16.5px}
+
+/* ---- Fondo GENERAL de la página por línea, más presente ---- */
+body[data-vista="0"]{background:radial-gradient(900px 420px at 90% -40px,rgba(31,157,99,.28),transparent 62%),linear-gradient(180deg,#cde8d4,#e4f2e5 380px,#eef6ec) fixed}
+body[data-vista="1"]{background:radial-gradient(900px 420px at 90% -40px,rgba(14,124,134,.26),transparent 62%),linear-gradient(180deg,#c4e4e6,#e0f0f0 380px,#ecf5f4) fixed}
+body[data-vista="2"]{background:radial-gradient(900px 420px at 90% -40px,rgba(209,101,10,.24),transparent 62%),linear-gradient(180deg,#f8dcb8,#fceed8 380px,#fbf3e6) fixed}
+body[data-vista="3"]{background:radial-gradient(900px 420px at 90% -40px,rgba(191,74,109,.24),transparent 62%),linear-gradient(180deg,#f6cddc,#fde4ec 380px,#fbf0f3) fixed}
+body[data-vista="4"]{background:radial-gradient(900px 420px at 90% -40px,rgba(106,71,196,.26),transparent 62%),linear-gradient(180deg,#d3c4f4,#e8e0fa 380px,#f2edfa) fixed}
+body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23,95,208,.55),transparent 62%),linear-gradient(180deg,#232f42,#2e3e56 480px,#384a66) fixed}
+.linea-hero-foto{min-height:250px}
+.linea-hero h1{font-size:clamp(32px,4vw,48px)}
+.linea-desc{font-size:15px;margin-top:10px}
+.linea-hero-txt{padding:clamp(24px,3.5vw,40px)}
+.volver{margin-bottom:16px;padding:11px 18px 11px 14px;font-size:14px}
+
+/* ---- Detalle: un poquito más ancho, referencial COMPLETA ---- */
+.modal.detalle-modal{width:min(1000px,100%);max-height:90svh}
+.detalle-top{grid-template-columns:1fr 1fr;align-items:stretch}
+.detalle-hero{position:relative;overflow:hidden;min-height:520px;background:var(--tinte)}
+.detalle-hero>img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 20%}
+/* Degradado en la zona baja: ahí se inserta el producto */
+.detalle-hero::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,color-mix(in srgb,var(--c2) 72%,transparent) 0%,
+    color-mix(in srgb,var(--c2) 30%,transparent) 22%,transparent 44%)}
+.detalle-hero.marco>img{object-fit:contain;object-position:center 38%;padding:52px 26px 120px}
+.detalle-hero[data-prod="41"]>img{object-fit:cover;object-position:center 14%;background:#eed6d3;padding:0}
+/* Producto exacto DENTRO de la referencial, esquina inferior sobre el degradado */
+.detalle-exacta{position:absolute;z-index:2;left:18px;right:auto;bottom:18px;margin:0;
+  width:168px;padding:8px;border-radius:18px;background:rgba(255,255,255,.97);
+  box-shadow:0 22px 40px -14px rgba(0,0,0,.55)}
+.detalle-exacta figcaption{color:var(--c2)}
+/* Beauty-In: rostro a la izquierda, producto a la derecha */
+.detalle-hero[data-prod="41"] .detalle-exacta{left:auto;right:18px;width:150px}
+.detalle-linea-tag{z-index:2}
+
+/* Contacto esencial, sin tarjeta gigante */
+.contacto{padding:36px clamp(18px,4vw,40px) 56px}
+.contacto-card{padding:32px 24px;border-radius:28px}
+.contacto-perfil{width:72px;height:72px;margin-bottom:8px}
+.contacto-card .kicker{display:none}
+.contacto h2{font-size:clamp(24px,3vw,32px)}
+
+/* iPad */
+@media(max-width:1024px){
+  .hero{height:236px}
+  .overlay{padding:20px}
+  .modal.detalle-modal{width:100%;max-height:90svh} /* casi todo el ancho, con margen */
+  .detalle-hero{min-height:480px}
+  .detalle-exacta{width:156px}
+  .lineas-grid{grid-template-columns:repeat(3,1fr)}
+  .linea-card img{width:96px}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1.1fr .9fr;height:224px}
+  .hero picture{order:2;height:auto;min-height:0}
+  .hero-in{order:1;padding:22px 20px}
+  .modal.detalle-modal{width:min(700px,100%)}
+  .detalle-top{grid-template-columns:1fr}
+  .detalle-hero{min-height:380px}
+  .lineas-grid{grid-template-columns:1fr 1fr}
+  .linea-hero-foto{height:200px;min-height:0}
+}
+/* Móvil: portada corta, productos de inmediato */
+@media(max-width:767px){
+  .hero{grid-template-columns:1.15fr .85fr;height:208px}
+  .hero picture{height:auto;min-height:0}
+  .hero-in{padding:18px 16px}
+  .grande-perfil{width:48px;height:48px}
+  .logo-fuxion-hero{height:17px}
+  .hero-marca small{font-size:9px;letter-spacing:2.5px}
+  .hero h1{font-size:29px}
+  .hero .sub{font-size:13.5px;margin-top:6px}
+  .hero-cta{display:flex;flex-wrap:wrap;margin-top:12px}
+  .hero-cta .btn{padding:12px 16px;font-size:13.5px}
+  .hero .loc{display:none}
+  .seccion{padding:24px 16px 2px}
+  .lineas-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .linea-card{height:92px;border-radius:17px}
+  .linea-card img{width:70px}
+  .linea-txt{padding:10px 11px;gap:6px}
+  .linea-txt h3{font-size:13.5px}
+  .linea-txt small{display:none}
+  .linea-flecha{width:30px;height:30px}
+  .linea-punto{font-size:9px;padding:3px 7px;top:7px;left:7px}
+  .overlay{padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+  .modal,.modal.detalle-modal{max-height:92svh}
+  .detalle-hero{min-height:340px}
+  .detalle-hero>img{height:100%;object-position:center 18%}
+  .detalle-hero.marco>img{padding:46px 18px 104px}
+  .detalle-exacta{width:140px;left:14px;bottom:14px;margin:0}
+  .detalle-hero[data-prod="41"] .detalle-exacta{left:auto;right:14px;width:128px}
+  .agregar{padding:14px;font-size:15px}
+  .chip{padding:11px 15px}
+}

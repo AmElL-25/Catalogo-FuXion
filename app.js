@@ -57,7 +57,7 @@ function pintarLineas(){
     return `<button class="linea-card" data-linea="${i}" data-ir-linea="${i}" aria-label="Ver ${esc(c)}, ${n} productos">
       <img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${primero?respaldo(primero):""}>
       <span class="linea-punto">${n} productos</span>
-      <span class="linea-txt"><h3><small>Línea ${i+1} de 6</small>${esc(c)}</h3>
+      <span class="linea-txt"><h3>${esc(c)}</h3>
       <span class="linea-flecha">${icoFlecha}</span></span></button>`;
   }).join("");
 }
@@ -81,9 +81,9 @@ function pintar(){
     const items=lista.filter(p=>p.cat===i); if(!items.length) return "";
     return `<section class="cat" data-linea="${i}">
       <div class="cat-cab"><img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${respaldo(items[0])}>
-        <div class="cat-cab-txt"><small>FuXion · Línea ${i+1} de 6</small><h2>${esc(c)}</h2>
+        <div class="cat-cab-txt"><small>FuXion</small><h2>${esc(c)}</h2>
         <p>${items.length} producto${items.length===1?"":"s"} · precios en soles</p></div>
-        <button class="cat-ir" data-ir-linea="${i}">Ver la línea ${icoFlecha}</button>
+        <button class="cat-ir" data-ir-linea="${i}">Ver estos ${icoFlecha}</button>
         <div class="cat-n"><strong>${items.length}</strong><span>Productos</span></div>
       </div><div class="grid">${items.map(tarjeta).join("")}</div></section>`;
   }).join("");
@@ -100,8 +100,6 @@ function pintarVistaLinea(){
       <p class="kicker">FuXion · Línea ${i+1} de 6</p>
       <h1>${esc(CATEGORIAS[i])}</h1>
       <p class="linea-desc">${LINEA_DESC[i]}</p>
-      <ul class="hero-datos linea-datos"><li><strong>${n}</strong> productos</li><li>Precios en soles</li><li>Pedido por WhatsApp</li></ul>
-      <nav class="linea-otras" aria-label="Otras líneas">${CATEGORIAS.map((c,j)=>j===i?"":`<button data-ir-linea="${j}">${esc(c)}</button>`).join("")}</nav>
     </div>
     <div class="linea-hero-foto"><img src="${lineaImg(i)}" alt="${esc(CATEGORIAS[i])} FuXion"></div>
   </div>`;
@@ -129,7 +127,7 @@ function actualizarBarra(){
   b.hidden=!u; b.textContent=u;
   const barra=$("#barraPedido");
   barra.hidden=!u; document.body.classList.toggle("con-pedido",!!u);
-  if(u) barra.textContent=`Ver pedido · ${u} producto${u===1?"":"s"} · ${soles(total())}`;
+  if(u) barra.textContent=`Ver mi pedido · ${u} producto${u===1?"":"s"} · ${soles(total())}`;
 }
 // ---- Modales ----
 function abrir(html,clase){
@@ -256,7 +254,7 @@ function verCarrito(){
     <span class="item-precio">${soles(p.precio*i.cant)}</span></div>`}).join("");
   abrir(`<div class="modal-cuerpo"><p class="kicker">Yoss · FuXion</p><h2>Tu <em>pedido</em></h2>
     <p class="muted" style="margin-top:0">${unidades()} producto${unidades()===1?"":"s"} · se envía por WhatsApp, sin cargos en línea.</p>${items}
-    <fieldset><legend>Entrega</legend>
+    <fieldset><legend>¿Cómo lo recibes?</legend>
       <div class="radio">
         <label><input type="radio" name="entrega" value="Recoger en Cajamarca" checked> Recoger<br><small class="muted">Cajamarca</small></label>
         <label><input type="radio" name="entrega" value="A domicilio"> A domicilio<br><small class="muted">Envíos a nivel nacional</small></label>
@@ -267,17 +265,16 @@ function verCarrito(){
         <label class="f">Distrito / ciudad<input id="distrito" placeholder="Ej.: Cajamarca, Trujillo, Lima…"></label>
       </div>
     </fieldset>
-    <fieldset><legend>Tus datos</legend>
+    <fieldset><legend>Tu nombre y tu WhatsApp</legend>
       <label class="f">Nombre *<input id="nombre" autocomplete="name"></label>
       <label class="f">WhatsApp *<input id="telefono" type="tel" autocomplete="tel" placeholder="9xx xxx xxx"></label>
-      <label class="f">Correo (opcional)<input id="correo" type="email" autocomplete="email"></label>
       <label class="f">Nota (opcional)<textarea id="nota" rows="2" placeholder="Algo que Yoss deba saber de tu pedido"></textarea></label>
     </fieldset>
     <div class="total"><span>Subtotal</span><span>${soles(total())}</span></div>
     <div class="total grande"><span>Total (sin envío)</span><span>${soles(total())}</span></div>
     <p class="aviso">Precios en soles (S/). Disponibilidad y envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea. Pago por Yape ${CONFIG.yape} (${esc(CONFIG.yapeTitular)}) cuando Yoss confirme tu pedido.</p>
     <p class="error" id="error"></p>
-    <button class="btn wa-btn" id="enviar" style="padding:18px;font-size:16px">Enviar pedido por WhatsApp</button></div>`);
+    <button class="btn wa-btn" id="enviar" style="padding:18px;font-size:16px">Enviar por WhatsApp</button></div>`);
   document.querySelectorAll("[data-cmas]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.cmas,carrito[b.dataset.cmas].cant+1);verCarrito()});
   document.querySelectorAll("[data-cmenos]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.cmenos,carrito[b.dataset.cmenos].cant-1);verCarrito()});
   document.querySelectorAll("[data-quitar]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.quitar,0);verCarrito()});
@@ -298,7 +295,6 @@ function verCarrito(){
       if($("#distrito").value.trim()) msg+=`\nDistrito/ciudad: ${$("#distrito").value.trim()}`;
     }
     msg+=`\n\nNombre: ${nombre}\nWhatsApp: ${tel}`;
-    if($("#correo").value.trim()) msg+=`\nCorreo: ${$("#correo").value.trim()}`;
     if($("#nota").value.trim()) msg+=`\nNota: ${$("#nota").value.trim()}`;
     msg+=`\n\nSé que el pago es por Yape ${CONFIG.yape} (${CONFIG.yapeTitular}) cuando me confirmes disponibilidad y costo de envío. Gracias.`;
     window.open(waLink(msg),"_blank");

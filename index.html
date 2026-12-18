@@ -26,9 +26,7 @@
     <span class="brand-txt"><strong>Yoss</strong><img class="logo-fuxion" src="assets/logo-fuxion.svg" alt="FuXion"></span>
   </a>
   <nav aria-label="Principal">
-    <a href="#inicio">Inicio</a>
-    <a href="#lineas">Líneas</a>
-    <a href="#categorias">Catálogo</a>
+    <a href="#categorias">Ver productos</a>
     <a href="#" data-pagar>Cómo pagar</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -58,52 +56,24 @@
         <span class="hero-marca"><small>Catálogo</small><img class="logo-fuxion-hero" src="assets/logo-fuxion-blanco.svg" alt="FuXion"></span>
       </div>
       <h1>Hola, soy <em>Yoss</em></h1>
-      <p class="sub">62 productos en 6 líneas, con precios claros en soles. Elige los tuyos y envíame tu pedido por WhatsApp: yo te confirmo disponibilidad y envío.</p>
-      <ul class="hero-datos">
-        <li><strong>62</strong> productos</li>
-        <li><strong>6</strong> líneas</li>
-        <li>Cajamarca, Perú</li>
-      </ul>
+      <p class="sub">Elige tus productos FuXion y pídemelos por WhatsApp. Pago con Yape.</p>
       <div class="hero-cta">
-        <a class="btn blanco" href="#categorias">Ver catálogo
+        <a class="btn blanco" href="#categorias">Ver productos
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn wa-hero" id="waHero" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>
           Pedir por WhatsApp</a>
       </div>
-      <p class="loc">Envíos a nivel nacional · Pago con Yape al confirmar tu pedido</p>
-    </div>
-  </section>
-
-  <!-- ============ FRANJA DE CONFIANZA ============ -->
-  <section class="franja" id="franjaSec" aria-label="Cómo funciona tu pedido">
-    <div class="franja-in">
-      <div class="franja-item">
-        <span class="franja-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
-        <div><strong>Pedido por WhatsApp</strong><small>Directo con Yoss, sin registros</small></div>
-      </div>
-      <div class="franja-item">
-        <span class="franja-ico yape">Y</span>
-        <div><strong>Pago con Yape</strong><small>Un solo número, al confirmar</small></div>
-      </div>
-      <div class="franja-item">
-        <span class="franja-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h12v11h-12zM14.5 10h3.6l3 3.4V17h-6.6"/><circle cx="6.5" cy="17.8" r="1.9"/><circle cx="17.5" cy="17.8" r="1.9"/></svg></span>
-        <div><strong>Envío nacional</strong><small>Desde Cajamarca a todo el Perú</small></div>
-      </div>
-      <div class="franja-item">
-        <span class="franja-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6v5.5c0 4.6 3 7.7 7 9 4-1.3 7-4.4 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
-        <div><strong>Sin cargos en línea</strong><small>Pagas cuando Yoss confirma</small></div>
-      </div>
+      <p class="loc">Cajamarca · Envíos a todo el Perú</p>
     </div>
   </section>
 
   <!-- ============ LÍNEAS ============ -->
   <section class="seccion" id="lineas">
     <div class="seccion-cab">
-      <p class="kicker">Explora por línea</p>
-      <h2>Seis líneas, <em>un solo catálogo</em></h2>
-      <p class="seccion-sub">Toca una línea para ver solo sus productos, o baja y recorre los 62.</p>
+      <h2>¿Qué buscas?</h2>
+      <p class="seccion-sub">Toca una línea, o baja y mira todos los productos.</p>
     </div>
     <div id="lineasGrid" class="lineas-grid"></div>
   </section>
@@ -114,14 +84,13 @@
   <!-- ============ CATÁLOGO ============ -->
   <section class="seccion catalogo-sec" id="categorias">
     <div class="seccion-cab">
-      <p class="kicker">Catálogo completo</p>
-      <h2>Todos los <em>productos</em></h2>
+<h2>Todos los productos</h2>
     </div>
 
     <div class="tools">
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="Buscar producto, presentación o línea…" autocomplete="off" aria-label="Buscar producto, presentación o línea">
+        <input id="q" type="search" placeholder="Buscar un producto… ej.: Prunex" autocomplete="off" aria-label="Buscar producto, presentación o línea">
       </label>
       <div class="chips" id="chips" role="group" aria-label="Filtrar por línea"></div>
       <div class="row-between">
@@ -146,32 +115,16 @@
     </div>
   </section>
 
-  <!-- ============ CÓMO FUNCIONA ============ -->
-  <section class="pasos" id="pasosSec" aria-label="Cómo pedir">
-    <div class="pasos-in">
-      <div class="seccion-cab clara">
-        <p class="kicker">Simple y directo</p>
-        <h2>Tu pedido en <em>tres pasos</em></h2>
-      </div>
-      <div class="pasos-grid">
-        <article><span class="paso-n">1</span><h3>Elige tus productos</h3><p>Recorre las 6 líneas, abre cada producto para verlo de cerca y agrégalo a tu pedido.</p></article>
-        <article><span class="paso-n">2</span><h3>Envíalo por WhatsApp</h3><p>Tu pedido llega prellenado a Yoss. Ella te confirma disponibilidad y el costo de envío.</p></article>
-        <article><span class="paso-n">3</span><h3>Paga con Yape</h3><p>Recién al confirmar, por Yape al 991265515, a nombre de Yoselyn Núñez. Sin cargos en línea.</p></article>
-      </div>
-      <button class="btn blanco" data-pagar>Ver cómo pagar</button>
-    </div>
-  </section>
-
   <!-- ============ CONTACTO ============ -->
   <section class="seccion contacto" id="contacto">
     <div class="contacto-card">
       <img class="perfil contacto-perfil" src="assets/yoss-perfil.svg" alt="Yoss" width="96" height="96" loading="lazy">
       <p class="kicker">Contacto</p>
-      <h2>¿Dudas con tu pedido?<br><em>Escríbeme.</em></h2>
+      <h2>¿Necesitas ayuda? Escríbeme</h2>
       <p class="seccion-sub">Yoss · FuXion — Cajamarca, Perú · Envíos a nivel nacional</p>
       <p class="contacto-wa">WhatsApp <a id="waContacto" target="_blank" rel="noopener"></a></p>
       <div class="hero-cta centrado">
-        <a class="btn verde" href="#categorias">Ver catálogo</a>
+        <a class="btn verde" href="#categorias">Ver productos</a>
         <button class="btn suave" data-pagar>Cómo pagar</button>
       </div>
     </div>
