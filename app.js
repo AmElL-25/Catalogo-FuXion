@@ -170,7 +170,7 @@ function verProducto(p){
   abrir(`<div data-linea="${p.cat}">
     <div class="detalle-top">
       <div class="detalle-hero${esMarco(p)?" marco":""}" data-prod="${p.id}">
-        <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" ${respaldo(p)}>
+        <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" loading="eager" fetchpriority="high" decoding="async" ${respaldo(p)}>
         <span class="detalle-linea-tag">${esc(p.categoria)}</span>
         <figure class="detalle-exacta"><img src="${fotoProd(p)}" alt="Foto del producto ${esc(p.nombre)}">
           <figcaption>${esc(p.presentacion.replace(/^FuXion( Sport)? /,""))}</figcaption></figure>

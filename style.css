@@ -910,3 +910,37 @@ body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23
   .agregar{padding:14px;font-size:15px}
   .chip{padding:11px 15px}
 }
+
+/* ============================================================
+   V6 · Correcciones verificadas en vivo
+   ============================================================ */
+/* a) Portada: alto según su contenido, nunca recorta botones ni la línea de Cajamarca */
+.hero{height:auto;min-height:252px}
+.hero-in{align-self:center;padding-top:30px;padding-bottom:32px}
+.hero picture{min-height:100%}
+@media(max-width:1024px){.hero{height:auto;min-height:236px}}
+@media(max-width:860px){.hero{height:auto;min-height:224px}.hero-in{padding-top:26px;padding-bottom:28px}}
+@media(max-width:767px){
+  .hero{height:auto;min-height:208px}
+  .hero-in{padding:20px 16px 22px}
+  .hero .loc{display:block;font-size:11.5px;margin-top:10px}
+}
+/* b) Beauty-In: recorte nuevo sin franjas rosas, rostro completo llenando su zona */
+.detalle-hero[data-prod="41"]>img{object-fit:cover;object-position:center 58%}
+/* c) Referencial: fondo de línea agradable mientras carga (y carga prioritaria en app.js) */
+.detalle-hero{background:linear-gradient(155deg,var(--tinte2),var(--tinte) 55%,#fff)}
+/* d) "Combina con": .rel button (fondo blanco) ganaba por especificidad a .rel-add */
+.rel .rel-add{background:var(--c,var(--verde-800));color:#fff;border:0;border-radius:50%;
+  padding:0;width:36px;height:36px;font-size:20px;font-weight:800;line-height:1;
+  display:grid;place-items:center;box-shadow:0 8px 16px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+.rel .rel-add.ok{background:var(--verde);color:#fff}
+/* e) Producto exacto grande y legible dentro de su tarjeta */
+.detalle-exacta{width:188px;padding:6px}
+.detalle-exacta img{aspect-ratio:1;object-fit:contain;background:#fff;border-radius:13px}
+.detalle-exacta figcaption{padding:5px 4px 3px;text-align:center}
+.detalle-hero[data-prod="41"] .detalle-exacta{width:164px}
+@media(max-width:1024px){.detalle-exacta{width:174px}}
+@media(max-width:767px){
+  .detalle-exacta{width:152px}
+  .detalle-hero[data-prod="41"] .detalle-exacta{width:140px}
+}
