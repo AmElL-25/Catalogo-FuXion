@@ -60,6 +60,7 @@ function actualizarBarra(){
 function abrir(html){$("#modal").innerHTML=`<button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>`+html;$("#overlay").hidden=false;document.body.style.overflow="hidden";$("#cerrar").onclick=cerrar;}
 function cerrar(){$("#overlay").hidden=true;document.body.style.overflow="";if(location.search)history.replaceState(null,"",location.pathname);}
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")cerrar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#overlay").hidden)cerrar()});
 
 function verProducto(p){
   history.replaceState(null,"","?ver="+p.slug);

@@ -1,4 +1,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+/* El atributo hidden SIEMPRE oculta: sin esto, un display propio
+   (.overlay{display:grid}, #badge{display:grid}) lo anula y el modal
+   cerrado queda sobre la página bloqueando todos los clics. */
+[hidden]{display:none!important}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17231c;background:#f4f7f4}
 a{color:#145c3a}button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;padding:10px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid #dfe8df;backdrop-filter:blur(8px)}
