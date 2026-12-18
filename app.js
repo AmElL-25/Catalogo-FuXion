@@ -45,7 +45,7 @@ function tarjeta(p){
       <img src="${fotoProd(p)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">
       <span class="card-ver">Ver producto</span>
     </div>
-    <div class="body"><span class="marca">FUXION</span>
+    <div class="body"><span class="marca">${esc(p.categoria)}</span>
     <h3 data-ver="${p.id}">${esc(p.nombre)}</h3>
     <p class="pres">${esc(p.presentacion)}</p>
     <div class="precio"><small>PRECIO</small>${soles(p.precio)}</div>${control(p)}</div></article>`;
@@ -97,7 +97,7 @@ function pintar(){
     const items=lista.filter(p=>p.cat===i); if(!items.length) return "";
     return `<section class="cat" data-linea="${i}">
       <div class="cat-cab"><img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${respaldo(items[0])}>
-        <div class="cat-cab-txt"><small>FuXion</small><h2>${esc(c)}</h2>
+        <div class="cat-cab-txt"><small>Bienestar y nutrición</small><h2>${esc(c)}</h2>
         <p>${items.length} producto${items.length===1?"":"s"} · precios en soles</p></div>
         <button class="cat-ir" data-ir-linea="${i}">Ver estos ${icoFlecha}</button>
         <div class="cat-n"><strong>${items.length}</strong><span>Productos</span></div>
@@ -113,11 +113,11 @@ function pintarVistaLinea(){
   v.innerHTML=`<div class="linea-hero">
     <div class="linea-hero-txt">
       <button class="volver" data-volver><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver al catálogo</button>
-      <p class="kicker">FuXion · Línea ${i+1} de 6</p>
+      <p class="kicker">Catálogo de Yoss · Línea ${i+1} de 6</p>
       <h1>${esc(CATEGORIAS[i])}</h1>
       <p class="linea-desc">${LINEA_DESC[i]}</p>
     </div>
-    <div class="linea-hero-foto"><img src="${lineaImg(i)}" alt="${esc(CATEGORIAS[i])} FuXion"></div>
+    <div class="linea-hero-foto"><img src="${lineaImg(i)}" alt="${esc(CATEGORIAS[i])}"></div>
   </div>`;
 }
 function aplicarVista(){
@@ -194,13 +194,13 @@ function verProducto(p){
   abrir(`<div data-linea="${p.cat}">
     <div class="detalle-top">
       <div class="detalle-hero${esMarco(p)?" marco":""}" data-prod="${p.id}">
-        <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" loading="eager" fetchpriority="high" decoding="async" ${respaldo(p)}>
+        <img src="${refImg(p)}" alt="${esc(p.nombre)}" loading="eager" fetchpriority="high" decoding="async" ${respaldo(p)}>
         <span class="detalle-linea-tag">${esc(p.categoria)}</span>
         <figure class="detalle-exacta"><img src="${fotoProd(p)}" alt="Foto del producto ${esc(p.nombre)}">
-          <figcaption>${esc(p.presentacion.replace(/^FuXion( Sport)? /,""))}</figcaption></figure>
+          <figcaption>${esc(p.presentacion)}</figcaption></figure>
       </div>
       <div class="detalle-info">
-        <span class="detalle-chip"><i></i>FuXion · ${esc(p.categoria)}</span>
+        <span class="detalle-chip"><i></i>${esc(p.categoria)}</span>
         <h2>${esc(p.nombre)}</h2>
         <p class="detalle-pres">${esc(p.presentacion)}</p>
         ${desc?`<p class="detalle-desc">${esc(desc.corta)}</p>
@@ -272,7 +272,7 @@ function verPagar(){
     </ol>
     <div class="detalle-acciones">
       <button class="btn verde" id="copiarYape" style="width:100%">Copiar número de Yape</button>
-      <a class="btn wa-btn" target="_blank" rel="noopener" href="${waLink(`Hola Yoss, ya pagué por Yape al ${CONFIG.yape} (${CONFIG.yapeTitular}). Te envío la captura de mi pedido FuXion.`)}">Ya pagué · Avisar por WhatsApp</a>
+      <a class="btn wa-btn" target="_blank" rel="noopener" href="${waLink(`Hola Yoss, ya pagué por Yape al ${CONFIG.yape} (${CONFIG.yapeTitular}). Te envío la captura de mi pedido.`)}">Ya pagué · Avisar por WhatsApp</a>
     </div>
     <p class="aviso" style="margin-top:18px">Precios al público en soles. El envío se calcula y se confirma antes de pagar; no se cobra ningún cargo no informado. Disponibilidad sujeta a confirmación.</p>
   </div>`);
@@ -289,7 +289,7 @@ function verCarrito(){
     <div class="stepper"><button data-cmenos="${id}" aria-label="Quitar uno">−</button><b>${i.cant}</b><button data-cmas="${id}" aria-label="Agregar uno">+</button></div>
     <button class="quitar" data-quitar="${id}">Quitar del pedido</button></div>
     <span class="item-precio">${soles(p.precio*i.cant)}</span></div>`}).join("");
-  abrir(`<div class="modal-cuerpo"><p class="kicker">Yoss · FuXion</p><h2>Tu <em>pedido</em></h2>
+  abrir(`<div class="modal-cuerpo"><p class="kicker">Catálogo de Yoss</p><h2>Tu <em>pedido</em></h2>
     <p class="muted" style="margin-top:0">${unidades()} producto${unidades()===1?"":"s"} · se envía por WhatsApp, sin cargos en línea.</p>${items}
     <fieldset><legend>¿Cómo lo recibes?</legend>
       <div class="radio">
@@ -326,7 +326,7 @@ function verCarrito(){
     if(tel.replace(/\D/g,"").length<9){err.textContent="Escribe un WhatsApp válido.";$("#telefono").focus();return;}
     const lineas=Object.entries(carrito).map(([id,i])=>{const p=PRODUCTOS[id];
       return `• ${i.cant} x ${p.nombre} (${p.presentacion}) — ${soles(p.precio*i.cant)}${i.nota?"\n  Nota: "+i.nota:""}`});
-    let msg=`Hola Yoss, quiero hacer este pedido FuXion:\n\n${lineas.join("\n")}\n\nSubtotal: ${soles(total())}\nTotal sin envío: ${soles(total())}\n\nEntrega: ${entrega}`;
+    let msg=`Hola Yoss, quiero hacer este pedido:\n\n${lineas.join("\n")}\n\nSubtotal: ${soles(total())}\nTotal sin envío: ${soles(total())}\n\nEntrega: ${entrega}`;
     if(entrega==="A domicilio"){
       msg+=`\nDirección: ${$("#direccion").value.trim()}`;
       if($("#referencia").value.trim()) msg+=`\nReferencia: ${$("#referencia").value.trim()}`;
@@ -355,7 +355,7 @@ function verComprar(){
       <p><b>Precios.</b> Precios al público en soles${CONFIG.preciosIncluyenImpuestos?", incluyen impuestos":""}. El envío se calcula y se confirma antes de pagar. Disponibilidad sujeta a confirmación.</p>
       <p><b>Producto original y sellado.</b> Recibes el producto en su envase original, cerrado, con su etiqueta y registro sanitario en el envase. La foto grande de cada ficha es referencial.</p>
       <p><b>Si algo sale mal.</b> Si tu producto llega dañado o no es el que pediste, escríbenos por WhatsApp apenas lo recibas, con una foto, y lo resolvemos contigo.</p>
-      <p><b>Quién te vende.</b> Este es el catálogo personal de Yoselyn Núñez, a título personal, en Cajamarca, Perú. No es la página oficial de FuXion Biotech S.A.C. WhatsApp ${esc(CONFIG.whatsappVisible)}.</p>
+      <p><b>Quién te vende.</b> Este es el catálogo personal de Yoselyn Núñez, a título personal, en Cajamarca, Perú. No es la página oficial de la marca de los productos ni habla en su nombre. WhatsApp ${esc(CONFIG.whatsappVisible)}.</p>
       <p><b>Salud.</b> Alimentos funcionales. No son medicamentos y no curan, tratan ni previenen enfermedades. Si estás en tratamiento, estás embarazada o tienes una condición de salud, consulta a tu médico.</p>
       <p><b>Tus datos.</b> Usaremos tu nombre, WhatsApp y dirección solo para atender y entregar tu pedido. Puedes pedir acceso, corrección o eliminación escribiéndonos al WhatsApp.</p>
     </div>
@@ -405,7 +405,7 @@ function verReclamo(){
 // Datos legales condicionales: solo se muestran si config.js los trae de verdad
 (function(){
   const lineas=[];
-  if(CONFIG.codigoEmprendedora) lineas.push(`Emprendedora Independiente FuXion · Código ${esc(CONFIG.codigoEmprendedora)}`);
+  if(CONFIG.codigoEmprendedora) lineas.push(`Emprendedora Independiente${CONFIG.marcaAutorizada?" "+esc(CONFIG.marcaAutorizada):""} · Código ${esc(CONFIG.codigoEmprendedora)}`);
   if(CONFIG.ruc) lineas.push(`RUC ${esc(CONFIG.ruc)}`);
   if(CONFIG.correo) lineas.push(`<a href="mailto:${esc(CONFIG.correo)}">${esc(CONFIG.correo)}</a>`);
   if(CONFIG.replicadora) lineas.push(`<a href="${esc(CONFIG.replicadora)}" target="_blank" rel="noopener">Mi tienda replicadora oficial</a>`);
@@ -443,7 +443,7 @@ $("#verTodos").onclick=()=>{$("#q").value="";pintar();$("#categorias").scrollInt
 $("#btnBuscar").onclick=()=>{(vistaLinea===-1?$("#lineas"):$("#categorias")).scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),350)};
 $("#btnCarrito").onclick=verCarrito;
 $("#barraPedido").onclick=verCarrito;
-const saludo=waLink("Hola Yoss, vi tu catálogo FuXion y quiero hacerte una consulta.");
+const saludo=waLink("Hola Yoss, vi tu catálogo y quiero hacerte una consulta.");
 $("#waHeader").href=saludo; $("#waFloat").href=saludo; $("#waHero").href=saludo;
 $("#waContacto").href=saludo; $("#waContacto").textContent=CONFIG.whatsappVisible;
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card-foto[data-ver]")){e.preventDefault();verProducto(PRODUCTOS[e.target.dataset.ver])}});

@@ -1,5 +1,5 @@
 /* ============================================================
-   YOSS · FUXION — sistema visual
+   YOSS · BIENESTAR — sistema visual
    Verde profundo de marca + un acento propio por línea.
    Display: Fraunces · Texto/UI: Plus Jakarta Sans
    ============================================================ */
@@ -519,22 +519,18 @@ label.f input:focus,label.f textarea:focus{outline:0;border-color:var(--verde);b
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-/* ===== Perfil de Yoss y logo oficial FuXion ===== */
+/* ===== Perfil de Yoss ===== */
 .perfil{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover;object-position:center 22%;
   border:2.5px solid #fff;box-shadow:0 10px 20px -8px rgba(7,53,31,.55),0 0 0 1.5px rgba(22,121,76,.35);background:#f7d9e2}
-.logo-fuxion{height:13px;width:auto;margin-top:4px;align-self:flex-start}
 .hero-identidad{display:flex;align-items:center;gap:16px;margin:0 0 20px}
 .grande-perfil{width:76px;height:76px;border-width:3px;box-shadow:0 18px 34px -12px rgba(0,0,0,.6),0 0 0 2px rgba(143,230,179,.55)}
 .hero-marca{display:flex;flex-direction:column;gap:6px}
 .hero-marca small{letter-spacing:4px;text-transform:uppercase;font-weight:800;font-size:11px;color:var(--menta)}
-.logo-fuxion-hero{height:30px;width:auto;align-self:flex-start;filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
 .contacto-perfil{width:96px;height:96px;margin:0 auto 16px;display:block}
 footer .perfil{width:52px;height:52px}
 @media (max-width:767px){
   .perfil{width:44px;height:44px}
   .grande-perfil{width:66px;height:66px}
-  .logo-fuxion-hero{height:25px}
-  .logo-fuxion{height:11.5px}
 }
 
 /* ============================================================
@@ -779,7 +775,6 @@ html{scroll-padding-bottom:110px}
 .hero-in{padding:26px clamp(20px,4vw,48px)}
 .hero-identidad{margin:0 0 10px;gap:12px}
 .grande-perfil{width:58px;height:58px}
-.logo-fuxion-hero{height:22px}
 .hero h1{font-size:clamp(32px,3.6vw,46px)}
 .hero .sub{font-size:15px;margin-top:8px;max-width:440px;line-height:1.5}
 .hero-cta{margin-top:16px;gap:10px}
@@ -884,7 +879,6 @@ body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23
   .hero picture{height:auto;min-height:0}
   .hero-in{padding:18px 16px}
   .grande-perfil{width:48px;height:48px}
-  .logo-fuxion-hero{height:17px}
   .hero-marca small{font-size:9px;letter-spacing:2.5px}
   .hero h1{font-size:29px}
   .hero .sub{font-size:13.5px;margin-top:6px}
@@ -983,8 +977,6 @@ body[data-vista="5"]{background:radial-gradient(900px 460px at 92% -60px,rgba(23
    V8 · Textos seguros: identidad Yoss primero, logo referencial,
    pie legal, Cómo comprar, Libro de Reclamaciones, privacidad
    ============================================================ */
-.logo-fuxion-hero{height:17px;opacity:.92}
-.logo-fuxion{height:11.5px}
 .hero .loc{max-width:460px;line-height:1.6}
 .footer-legal{border-top:1px solid rgba(255,255,255,.1);max-width:var(--ancho);margin:auto;
   padding:24px clamp(18px,4vw,40px) 4px;display:grid;grid-template-columns:1fr 1fr;gap:14px 44px}
@@ -999,7 +991,6 @@ footer .footer-libro:hover{border-color:#8fe6b3}
 .privacidad{font-size:12px;line-height:1.6;color:var(--gris,#66736b);margin:12px 0 0;
   background:#f2f6f3;border:1px solid #dfe9e1;border-radius:12px;padding:11px 13px}
 @media(max-width:767px){
-  .logo-fuxion-hero{height:14px}
   .footer-legal{grid-template-columns:1fr;gap:12px}
 }
 
@@ -1124,3 +1115,43 @@ body[data-vista="5"] .cambiar-tit{color:#c3d2e8}
   .busca .linea-card img{width:100%}
   .busca-izq .orden-wrap span{display:inline}
 }
+
+/* ============================================================
+   V11 · Foto transparente tras la presentación + sin marca
+   Pedido de Luis (18 dic): detrás del panel verde de Yoss, una
+   imagen que se intuya sin tapar la presentación; y la marca de
+   los productos fuera de todo el texto (políticas). La foto es la
+   hoja verde con gotas del propio material: sin rostros, sin
+   empaques, y combina con el verde del panel.
+   ============================================================ */
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:51%;z-index:0;
+  background:
+    linear-gradient(102deg,rgba(4,32,18,.90) 0%,rgba(5,42,24,.82) 52%,rgba(4,32,18,.88) 100%),
+    radial-gradient(720px 420px at 10% -12%,rgba(31,157,99,.34),transparent 62%),
+    url("assets/ref/liquid-fiber.svg") center 42%/cover no-repeat}
+/* Costura suave con la foto de la derecha, sin línea dura */
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:calc(51% - 46px);width:46px;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(4,32,18,.55));pointer-events:none}
+.hero-in,.hero picture{position:relative;z-index:1}
+/* La presentación se sigue notando perfecto sobre la imagen */
+.hero .sub{color:#eaf6ed;text-shadow:0 2px 14px rgba(2,20,11,.65)}
+.hero .loc{color:#d3ecdb;text-shadow:0 2px 12px rgba(2,20,11,.7)}
+.hero-marca small{text-shadow:0 2px 12px rgba(2,20,11,.7)}
+.hero-submarca{font-size:13px;font-weight:700;letter-spacing:.04em;color:#cde9d6;
+  text-shadow:0 2px 12px rgba(2,20,11,.7)}
+@media(max-width:860px){
+  .hero::before{width:55%}
+  .hero::after{left:calc(55% - 38px);width:38px}
+}
+@media(max-width:767px){
+  .hero::before{width:57.5%;
+    background:
+      linear-gradient(102deg,rgba(4,32,18,.92) 0%,rgba(5,42,24,.86) 55%,rgba(4,32,18,.90) 100%),
+      url("assets/ref/liquid-fiber.svg") center 40%/cover no-repeat}
+  .hero::after{left:calc(57.5% - 28px);width:28px}
+  .hero-submarca{font-size:11.5px}
+}
+
+/* Sin marca: la identidad es Yoss y su línea de bienestar */
+.brand-txt small{text-transform:uppercase;letter-spacing:3.2px}
+.marca{letter-spacing:1.3px;text-transform:uppercase;line-height:1.5}

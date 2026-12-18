@@ -1,6 +1,6 @@
-# Yoss · Catálogo FuXion
+# Yoss · Catálogo personal de bienestar
 
-Catálogo virtual estático (HTML/CSS/JS, sin dependencias): 62 productos FuXion en 6 líneas, buscador, categorías, carrito en el navegador y pedido por WhatsApp. Cajamarca, Perú · Envíos a nivel nacional.
+Catálogo virtual estático (HTML/CSS/JS, sin dependencias): 62 productos de bienestar y nutrición en 6 líneas, buscador, categorías, carrito en el navegador y pedido por WhatsApp. Cajamarca, Perú · Envíos a nivel nacional.
 
 ## Editar datos
 - `config.js` — nombre, WhatsApp de pedidos, número Yape y titular, ciudad.

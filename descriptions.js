@@ -1,4 +1,4 @@
-// Descripciones por producto base, parafraseadas del catálogo PDF FuXion
+// Descripciones por producto base, parafraseadas del catálogo PDF de referencia
 // (ingredientes factuales del PDF; Limitlex no está en el PDF: solo datos de su presentación).
 // Edita aquí los textos. corta = visible; larga/ingredientes/uso = "Ver más detalles".
 const DESCRIPCIONES = {
@@ -39,7 +39,7 @@ const DESCRIPCIONES = {
   "uso": ""
  },
  "detox-5": {
-  "corta": "Programa de 5 días con productos FuXion y un plan de alimentación para ordenar tus hábitos. Un punto de partida para retomar una rutina más saludable.",
+  "corta": "Programa de 5 días con los productos del programa y un plan de alimentación para ordenar tus hábitos. Un punto de partida para retomar una rutina más saludable.",
   "larga": "Se organiza en cinco pilares: oxigenación, hidratación, nutrición equilibrada, revitalización y sueño. Incluye un plan nutricional reforzado con productos del Sistema Base y de control de peso, para ayudarte a crear hábitos positivos y sentirte con más vitalidad.",
   "ingredientes": "Rexet, Prunex1, Flora Liv, Berry Balance, OBalance, Liquid Fiber, Thermo T3, Protein Active Fit, Protein Xoup",
   "uso": "Programa de 5 días, siguiendo el plan nutricional y la propuesta de estilo de vida que incluye la caja."
@@ -179,7 +179,7 @@ const DESCRIPCIONES = {
  "biopro-sport": {
   "corta": "Batido proteico con Bioprotein+ con Colostrum® y Actinos® para nutrir los músculos de quienes entrenan.",
   "ingredientes": "Bioprotein+ con Colostrum®, Actinos®, aminoácidos, calcio lácteo, DHA y ARA.",
-  "larga": "Fórmula proteica patentada de FuXion enriquecida con Actinos®, aminoácidos, calcio lácteo y DHA y ARA. Apoya el desarrollo y mantenimiento de la masa muscular y la recuperación, siempre junto a una dieta balanceada y ejercicio.",
+  "larga": "Fórmula proteica patentada, enriquecida con Actinos®, aminoácidos, calcio lácteo y DHA y ARA. Apoya el desarrollo y mantenimiento de la masa muscular y la recuperación, siempre junto a una dieta balanceada y ejercicio.",
   "uso": ""
  },
  "golden-flx": {
@@ -192,42 +192,42 @@ const DESCRIPCIONES = {
   "corta": "Limitlex IQ+ Memoria en sticks, pensado para acompañar tu rutina de memoria y aprendizaje.",
   "factual": true,
   "ingredientes": "",
-  "larga": "Producto de la línea Limitlex by FuXion orientado a la memoria, en caja de 28 sticks de 2 g. Un formato individual y práctico para sumar a tus días de estudio o trabajo.",
+  "larga": "Producto de la línea Limitlex orientado a la memoria, en caja de 28 sticks de 2 g. Un formato individual y práctico para sumar a tus días de estudio o trabajo.",
   "uso": ""
  },
  "limitlex-recharge": {
   "corta": "Limitlex Recharge+ Energía Mental: snack extruido en bolsas individuales para tus pausas del día.",
   "factual": true,
   "ingredientes": "",
-  "larga": "Snack extruido de la línea Limitlex by FuXion orientado a la energía mental, en pack de 7 bolsas de 30 g. Porciones individuales listas para llevar a la oficina, la universidad o el entrenamiento.",
+  "larga": "Snack extruido de la línea Limitlex orientado a la energía mental, en pack de 7 bolsas de 30 g. Porciones individuales listas para llevar a la oficina, la universidad o el entrenamiento.",
   "uso": ""
  },
  "limitlex-rezzt": {
   "corta": "Limitlex Rezzt+ Sueño en sticks de consumo directo, pensado para acompañar tu rutina de descanso.",
   "factual": true,
   "ingredientes": "",
-  "larga": "Presentación práctica de la línea Limitlex by FuXion orientada al sueño: caja de 28 sticks de 2 g que se consumen directamente, sin preparar bebida. Ideal para llevar y usar en tu rutina nocturna.",
+  "larga": "Presentación práctica de la línea Limitlex orientada al sueño: caja de 28 sticks de 2 g que se consumen directamente, sin preparar bebida. Ideal para llevar y usar en tu rutina nocturna.",
   "uso": "Consumo directo. Caja de 28 sticks x 2 g."
  },
  "limitlex-smart": {
   "corta": "Limitlex Smart+ Agilidad Mental: galletas con melena de león en bolsas individuales.",
   "factual": true,
   "ingredientes": "Melena de león.",
-  "larga": "Galletas con melena de león de la línea Limitlex by FuXion, orientadas a la agilidad mental. Vienen en caja de 14 bolsas de 32 g, un snack práctico para acompañar tu jornada.",
+  "larga": "Galletas con melena de león de la línea Limitlex, orientadas a la agilidad mental. Vienen en caja de 14 bolsas de 32 g, un snack práctico para acompañar tu jornada.",
   "uso": ""
  },
  "limitlex-spray": {
   "corta": "Limitlex Zoom-In en spray oral, el formato de enfoque de Limitlex para llevar a todos lados.",
   "factual": true,
   "ingredientes": "",
-  "larga": "Frasco de spray oral de 19.6 ml de la línea Limitlex by FuXion, orientado al enfoque. Rinde 28 raciones de 11 puffs cada una, en un formato compacto y fácil de usar.",
+  "larga": "Frasco de spray oral de 19.6 ml de la línea Limitlex, orientado al enfoque. Rinde 28 raciones de 11 puffs cada una, en un formato compacto y fácil de usar.",
   "uso": "Spray oral: 11 puffs por ración, 28 raciones por frasco de 19.6 ml."
  },
  "limitlex-zoom": {
   "corta": "Limitlex Zoom-In Enfoque en sticks de consumo directo, para acompañar tus momentos de concentración.",
   "factual": true,
   "ingredientes": "",
-  "larga": "De la línea Limitlex by FuXion orientada al enfoque: caja de 28 sticks de 2 g de consumo directo, sin necesidad de agua ni preparación. Un formato práctico para el estudio o el trabajo.",
+  "larga": "De la línea Limitlex orientada al enfoque: caja de 28 sticks de 2 g de consumo directo, sin necesidad de agua ni preparación. Un formato práctico para el estudio o el trabajo.",
   "uso": "Consumo directo. Caja de 28 sticks x 2 g."
  },
  "no-stress": {
