@@ -339,7 +339,7 @@ function verCarrito(){
   };
 }
 
-// ---- Cómo comprar (términos cortos) y Libro de Reclamaciones ----
+// ---- Cómo comprar (términos cortos) ----
 function verComprar(){
   abrir(`<div class="modal-cuerpo">
     <p class="kicker">Simple y claro</p>
@@ -361,46 +361,9 @@ function verComprar(){
     </div>
     <div class="detalle-acciones">
       <button class="btn verde" id="comprarVer" style="width:100%">Ver productos</button>
-      <button class="btn suave" id="comprarLibro" style="width:100%">Libro de Reclamaciones</button>
     </div>
   </div>`);
   $("#comprarVer").onclick=()=>{cerrar();$("#categorias").scrollIntoView({behavior:"smooth"})};
-  $("#comprarLibro").onclick=verReclamo;
-}
-function verReclamo(){
-  abrir(`<div class="modal-cuerpo">
-    <p class="kicker">Te escuchamos</p>
-    <h2>Libro de <em>Reclamaciones</em></h2>
-    <p class="muted">Cuéntanos qué pasó. Tu reclamo o queja llega directo al WhatsApp de Yoss, te confirmamos que lo recibimos y te respondemos por ese mismo medio. Guarda la conversación como constancia.</p>
-    <fieldset><legend>¿Qué quieres registrar?</legend>
-      <div class="radio">
-        <label><input type="radio" name="tipoReclamo" value="Reclamo" checked> Reclamo<br><small class="muted">El producto o la entrega no fue como se ofreció</small></label>
-        <label><input type="radio" name="tipoReclamo" value="Queja" > Queja<br><small class="muted">Disconformidad con la atención</small></label>
-      </div>
-    </fieldset>
-    <fieldset><legend>Tus datos</legend>
-      <label class="f">Nombre completo *<input id="rNombre" autocomplete="name"></label>
-      <label class="f">WhatsApp o correo de contacto *<input id="rContacto" autocomplete="tel" placeholder="9xx xxx xxx"></label>
-      <label class="f">Producto o pedido (si aplica)<input id="rProducto" placeholder="Ej.: Prunex1, pedido del martes"></label>
-      <label class="f">¿Qué pasó? *<textarea id="rDetalle" rows="4" placeholder="Cuéntanos con tus palabras, y qué solución esperas"></textarea></label>
-    </fieldset>
-    <p class="privacidad">Usaremos estos datos solo para atender tu reclamo o queja. Puedes pedir acceso, corrección o eliminación escribiéndonos al WhatsApp.</p>
-    <p class="error" id="rError"></p>
-    <button class="btn wa-btn" id="rEnviar" style="padding:18px;font-size:16px">Enviar por WhatsApp</button>
-  </div>`);
-  $("#rEnviar").onclick=()=>{
-    const nombre=$("#rNombre").value.trim(), contacto=$("#rContacto").value.trim(), detalle=$("#rDetalle").value.trim();
-    const err=$("#rError");
-    if(!nombre){err.textContent="Escribe tu nombre completo.";$("#rNombre").focus();return;}
-    if(!contacto){err.textContent="Escribe un WhatsApp o correo para responderte.";$("#rContacto").focus();return;}
-    if(!detalle){err.textContent="Cuéntanos qué pasó.";$("#rDetalle").focus();return;}
-    const tipo=document.querySelector("input[name=tipoReclamo]:checked").value;
-    const fecha=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
-    let msg=`LIBRO DE RECLAMACIONES — Catálogo personal de Yoselyn Núñez\n\nTipo: ${tipo}\nFecha: ${fecha}\nNombre: ${nombre}\nContacto: ${contacto}`;
-    if($("#rProducto").value.trim()) msg+=`\nProducto o pedido: ${$("#rProducto").value.trim()}`;
-    msg+=`\n\nDetalle:\n${detalle}\n\nPor favor, confirmen que lo recibieron y respóndanme por este medio.`;
-    window.open(waLink(msg),"_blank");
-  };
 }
 // Datos legales condicionales: solo se muestran si config.js los trae de verdad
 (function(){
@@ -421,13 +384,12 @@ function verReclamo(){
 
 // ---- Eventos ----
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-comprar],[data-reclamo],[data-ir-linea],[data-volver],[data-limpiar-busqueda],[data-por-lineas]"); if(!t) return;
+  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-comprar],[data-ir-linea],[data-volver],[data-limpiar-busqueda],[data-por-lineas]"); if(!t) return;
   if(t.hasAttribute("data-limpiar-busqueda")){$("#q").value="";pintar();return;}
   if(t.hasAttribute("data-por-lineas")){$("#orden").value="rec";pintar();return;}
   if(t.hasAttribute("data-volver")){irInicio(true,true);return;}
   if(t.dataset.irLinea!==undefined){irLinea(+t.dataset.irLinea);return;}
   if(t.hasAttribute("data-comprar")){e.preventDefault();verComprar();return;}
-  if(t.hasAttribute("data-reclamo")){e.preventDefault();verReclamo();return;}
   if(t.dataset.pagar!==undefined&&t.hasAttribute("data-pagar")){e.preventDefault();verPagar();return;}
   if(t.dataset.cat!==undefined){const c=+t.dataset.cat; c===-1?irInicio(true,true):irLinea(c); return;}
   if(t.dataset.add!==undefined){setCant(+t.dataset.add,1);return;}
@@ -444,7 +406,7 @@ $("#btnBuscar").onclick=()=>{(vistaLinea===-1?$("#lineas"):$("#categorias")).scr
 $("#btnCarrito").onclick=verCarrito;
 $("#barraPedido").onclick=verCarrito;
 const saludo=waLink("Hola Yoss, vi tu catálogo y quiero hacerte una consulta.");
-$("#waHeader").href=saludo; $("#waFloat").href=saludo; $("#waHero").href=saludo;
+$("#waHeader").href=saludo; $("#waFloat").href=saludo; $("#waHero").href=saludo; $("#waFooter").href=saludo;
 $("#waContacto").href=saludo; $("#waContacto").textContent=CONFIG.whatsappVisible;
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card-foto[data-ver]")){e.preventDefault();verProducto(PRODUCTOS[e.target.dataset.ver])}});
 function desdeURL(){
