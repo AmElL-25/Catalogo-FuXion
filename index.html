@@ -69,41 +69,46 @@
     </div>
   </section>
 
-  <!-- ============ LÍNEAS ============ -->
-  <section class="seccion" id="lineas">
-    <div class="seccion-cab">
-      <h2>¿Qué buscas?</h2>
-      <p class="seccion-sub">Toca una línea, o baja y mira todos los productos.</p>
+  <!-- ============ ¿QUÉ BUSCAS? · buscador y líneas en una sola sección ============ -->
+  <section class="seccion busca-sec" id="lineas">
+    <div class="busca">
+      <div class="busca-izq">
+        <h2>¿Qué buscas?</h2>
+        <p class="seccion-sub">Escribe el nombre de un producto, o toca una línea.</p>
+        <!-- Este bloque se mueve tal cual a la página de cada línea: un solo buscador -->
+        <div class="tools" id="herramientas">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="q" type="search" placeholder="Buscar un producto… ej.: Prunex" autocomplete="off" aria-label="Buscar producto, presentación o línea">
+          </label>
+          <button class="btn verde ver-todos" id="verTodos">Ver todos los productos <span id="verTodosN"></span></button>
+          <div class="row-between">
+            <p id="conteo" class="conteo" aria-live="polite"></p>
+            <label class="orden-wrap"><span>Ordenar</span>
+              <select id="orden" aria-label="Ordenar productos">
+                <option value="rec">Recomendados</option>
+                <option value="menor">Menor precio</option>
+                <option value="mayor">Mayor precio</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div id="lineasGrid" class="lineas-grid"></div>
     </div>
-    <div id="lineasGrid" class="lineas-grid"></div>
   </section>
 
   <!-- ============ PÁGINA DE LÍNEA ============ -->
   <section id="vistaLinea" hidden></section>
 
-  <!-- ============ CATÁLOGO ============ -->
+  <!-- ============ PRODUCTOS ============ -->
   <section class="seccion catalogo-sec" id="categorias">
-    <div class="seccion-cab">
-<h2>Todos los productos</h2>
+    <div id="herramientasLinea"></div>
+    <div id="cambiarLinea" hidden>
+      <p class="cambiar-tit">Cambiar de línea</p>
+      <div class="chips" id="chips" role="group" aria-label="Cambiar de línea"></div>
     </div>
-
-    <div class="tools">
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="Buscar un producto… ej.: Prunex" autocomplete="off" aria-label="Buscar producto, presentación o línea">
-      </label>
-      <div class="chips" id="chips" role="group" aria-label="Filtrar por línea"></div>
-      <div class="row-between">
-        <p id="conteo" class="conteo" aria-live="polite"></p>
-        <label class="orden-wrap"><span>Ordenar</span>
-          <select id="orden" aria-label="Ordenar productos">
-            <option value="rec">Recomendados</option>
-            <option value="menor">Menor precio</option>
-            <option value="mayor">Mayor precio</option>
-          </select>
-        </label>
-      </div>
-    </div>
+    <div id="resultadosCab" hidden></div>
 
     <div id="catalogo"></div>
 

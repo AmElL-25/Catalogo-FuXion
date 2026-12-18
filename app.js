@@ -56,8 +56,7 @@ function pintarLineas(){
     const primero=PRODUCTOS.find(p=>p.cat===i);
     return `<button class="linea-card" data-linea="${i}" data-ir-linea="${i}" aria-label="Ver ${esc(c)}, ${n} productos">
       <img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${primero?respaldo(primero):""}>
-      <span class="linea-punto">${n} productos</span>
-      <span class="linea-txt"><h3>${esc(c)}</h3>
+      <span class="linea-txt"><span class="linea-cuerpo"><h3>${esc(c)}</h3><small class="linea-n">${n} productos</small></span>
       <span class="linea-flecha">${icoFlecha}</span></span></button>`;
   }).join("");
 }
@@ -68,9 +67,26 @@ function pintarChips(){
 }
 function pintar(){
   pintarChips();
-  const q=norm($("#q").value.trim()), orden=$("#orden").value;
+  const texto=$("#q").value.trim(), q=norm(texto), orden=$("#orden").value;
   let lista=PRODUCTOS.filter(p=>(vistaLinea===-1||p.cat===vistaLinea)&&(!q||norm(p.nombre+" "+p.presentacion+" "+p.categoria).includes(q)));
   $("#conteo").textContent=lista.length?(vistaLinea===-1?`Mostrando ${lista.length} de ${PRODUCTOS.length} productos`:`${lista.length} producto${lista.length===1?"":"s"} en esta línea`):"Sin resultados";
+  // Buscando en la portada, las tarjetas de línea se apartan: los resultados
+  // quedan de inmediato bajo el buscador, sin bajar media pantalla.
+  document.body.classList.toggle("buscando",!!q&&vistaLinea===-1);
+  const cab=$("#resultadosCab");
+  if(q){
+    cab.hidden=false;
+    cab.innerHTML=`<div class="resultados-cab">
+      <div><h2>Resultados para “${esc(texto)}”</h2>
+      <p>${lista.length} producto${lista.length===1?"":"s"} ${vistaLinea===-1?"en todo el catálogo":"en "+esc(CATEGORIAS[vistaLinea])}</p></div>
+      <button class="btn suave" data-limpiar-busqueda>Limpiar búsqueda${vistaLinea===-1?" · Ver todos":""}</button></div>`;
+  }else if(vistaLinea===-1&&orden!=="rec"){
+    cab.hidden=false;
+    cab.innerHTML=`<div class="resultados-cab">
+      <div><h2>Todos los productos</h2>
+      <p>Ordenados por ${orden==="menor"?"menor":"mayor"} precio</p></div>
+      <button class="btn suave" data-por-lineas>Ver por líneas</button></div>`;
+  }else{cab.hidden=true;cab.innerHTML="";}
   $("#sinResultados").hidden=lista.length>0;
   if(orden!=="rec") lista=[...lista].sort((a,b)=>orden==="menor"?a.precio-b.precio:b.precio-a.precio);
   if(vistaLinea!==-1||orden!=="rec"||q){
@@ -109,6 +125,13 @@ function aplicarVista(){
   document.body.classList.toggle("en-linea",enLinea);
   if(enLinea) document.body.dataset.vista=vistaLinea; else delete document.body.dataset.vista;
   ["heroSec","franjaSec","lineas","pasosSec"].forEach(id=>{const el=document.getElementById(id); if(el) el.hidden=enLinea;});
+  // Un solo buscador: en la portada vive a la izquierda de ¿Qué buscas?,
+  // en una línea baja bajo su portada. Los chips solo existen en la línea,
+  // para cambiar de línea sin volver; en la portada navegan las tarjetas.
+  (enLinea?$("#herramientasLinea"):document.querySelector(".busca-izq")).appendChild($("#herramientas"));
+  $("#cambiarLinea").hidden=!enLinea;
+  $("#verTodos").hidden=enLinea;
+  $("#q").placeholder=enLinea?`Buscar en ${CATEGORIAS[vistaLinea]}…`:"Buscar un producto… ej.: Prunex";
   pintarVistaLinea(); pintar();
 }
 function irLinea(i,empujar=true){
@@ -398,7 +421,9 @@ function verReclamo(){
 
 // ---- Eventos ----
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-comprar],[data-reclamo],[data-ir-linea],[data-volver]"); if(!t) return;
+  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-comprar],[data-reclamo],[data-ir-linea],[data-volver],[data-limpiar-busqueda],[data-por-lineas]"); if(!t) return;
+  if(t.hasAttribute("data-limpiar-busqueda")){$("#q").value="";pintar();return;}
+  if(t.hasAttribute("data-por-lineas")){$("#orden").value="rec";pintar();return;}
   if(t.hasAttribute("data-volver")){irInicio(true,true);return;}
   if(t.dataset.irLinea!==undefined){irLinea(+t.dataset.irLinea);return;}
   if(t.hasAttribute("data-comprar")){e.preventDefault();verComprar();return;}
@@ -413,7 +438,9 @@ document.addEventListener("click",e=>{
 $("#q").addEventListener("input",()=>{if(vistaLinea===-1) catActiva=-1; pintar();});
 $("#orden").addEventListener("change",pintar);
 $("#limpiar").onclick=()=>{vistaLinea===-1?($("#q").value="",pintar()):irInicio(true,true)};
-$("#btnBuscar").onclick=()=>{$("#categorias").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),350)};
+$("#verTodosN").textContent=`(${PRODUCTOS.length})`;
+$("#verTodos").onclick=()=>{$("#q").value="";pintar();$("#categorias").scrollIntoView({behavior:"smooth"})};
+$("#btnBuscar").onclick=()=>{(vistaLinea===-1?$("#lineas"):$("#categorias")).scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),350)};
 $("#btnCarrito").onclick=verCarrito;
 $("#barraPedido").onclick=verCarrito;
 const saludo=waLink("Hola Yoss, vi tu catálogo FuXion y quiero hacerte una consulta.");

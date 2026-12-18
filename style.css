@@ -1002,3 +1002,125 @@ footer .footer-libro:hover{border-color:#8fe6b3}
   .logo-fuxion-hero{height:14px}
   .footer-legal{grid-template-columns:1fr;gap:12px}
 }
+
+/* ============================================================
+   V9 · Tarjetas de líneas sin solapes (falla verificada en Android)
+   Causa: la pastilla "n productos" iba absoluta sobre la foto —más
+   ancha que la foto de 70px en móvil, tapaba el inicio del título—
+   y foto+flecha dejaban ~30px al texto en 2 columnas.
+   Ahora: cantidad en el flujo bajo el título, foto que no se
+   agranda sobre el texto, alto flexible y tarjeta vertical en móvil.
+   ============================================================ */
+.linea-card{height:auto;min-height:108px;align-items:stretch}
+.linea-card img{height:auto;align-self:stretch}
+.linea-card:hover img{transform:none} /* nunca sobre el texto */
+.linea-txt{min-width:0}
+.linea-cuerpo{flex:1;min-width:0;display:block}
+.linea-txt h3{text-wrap:pretty;overflow-wrap:break-word;hyphens:none}
+.linea-txt small.linea-n{display:block;margin:4px 0 0;font-family:var(--texto);
+  font-size:12px;font-weight:700;letter-spacing:.2px;text-transform:none;color:var(--c)}
+/* iPad y medianos: 2 columnas con aire (3 dejaba el título ahogado) */
+@media(max-width:1024px){
+  .lineas-grid{grid-template-columns:1fr 1fr}
+  .linea-card img{width:110px}
+}
+/* Móvil grande: horizontal, foto contenida */
+@media(max-width:767px){
+  .linea-card{min-height:92px}
+  .linea-card img{width:76px}
+  .linea-txt{padding:11px 12px;gap:8px}
+  .linea-txt h3{font-size:14.5px;line-height:1.28}
+  .linea-flecha{width:30px;height:30px;flex:none}
+}
+/* Móvil: foto arriba, título completo a todo el ancho, cantidad debajo.
+   Sin flecha: la tarjeta entera es el botón, clara y fácil de tocar. */
+@media(max-width:600px){
+  .lineas-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .linea-card{flex-direction:column;min-height:0;border-radius:17px}
+  .linea-card img{width:100%;height:74px;flex:none;object-position:center 28%}
+  .linea-txt{flex:1;align-items:flex-start;padding:11px 12px 13px}
+  .linea-txt h3{font-size:14.5px}
+  .linea-flecha{display:none}
+}
+
+/* ============================================================
+   V10 · ¿Qué buscas? unificado (pedido de Luis, 18 dic)
+   Antes: tarjetas de línea y, debajo, otro bloque grande con
+   buscador y los mismos chips repetidos. Ahora una sola sección:
+   izquierda buscador protagonista, derecha las 6 líneas, y los
+   productos de inmediato debajo. Los chips solo viven en la
+   página de cada línea, para cambiar de línea.
+   ============================================================ */
+.busca-sec{padding-top:30px}
+.busca{display:grid;grid-template-columns:minmax(300px,356px) 1fr;gap:26px;align-items:stretch}
+.busca-izq{background:#fff;border:1px solid var(--borde);border-radius:24px;
+  padding:26px;box-shadow:var(--sombra-s);display:flex;flex-direction:column}
+.busca-izq h2{font-size:clamp(28px,3vw,37px);line-height:1.05;margin:0}
+.busca-izq .seccion-sub{margin:8px 0 18px}
+.busca-izq .tools{background:none;border:0;padding:0;box-shadow:none;margin:0;
+  flex:1;display:flex;flex-direction:column}
+.busca-izq .search{border:1.5px solid var(--borde)}
+.busca-izq .search:focus-within{border-color:var(--verde)}
+.ver-todos{width:100%;margin-top:12px;padding:15px 20px}
+.ver-todos span{opacity:.85;font-weight:700}
+.busca-izq .row-between{flex-direction:column;align-items:stretch;gap:10px;
+  margin-top:auto;padding-top:18px}
+.busca-izq .conteo{font-size:13.5px}
+.busca-izq .orden-wrap{justify-content:space-between}
+.busca .lineas-grid{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.busca .linea-card img{width:112px}
+
+/* Productos de inmediato, sin el bloque repetido de antes */
+.catalogo-sec{padding-top:16px}
+#catalogo>.cat:first-child{margin-top:14px}
+body.en-linea .catalogo-sec{padding-top:22px}
+
+/* Buscando: las líneas se apartan y el resultado queda a la vista */
+body.buscando #lineasGrid{display:none}
+body.buscando .busca{grid-template-columns:1fr}
+body.buscando .ver-todos{width:auto;align-self:flex-start}
+body.buscando .busca-izq .row-between{flex-direction:row;align-items:center;margin-top:0}
+.resultados-cab{display:flex;justify-content:space-between;align-items:center;
+  gap:12px 20px;flex-wrap:wrap;margin:8px 0 16px}
+.resultados-cab h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.resultados-cab p{margin:4px 0 0;color:var(--gris);font-size:14px;font-weight:600}
+.resultados-cab .btn{padding:13px 20px;flex:none}
+body[data-vista="5"] .resultados-cab p{color:#c3d2e8}
+
+/* Página de línea: mismo buscador, y chips solo para cambiar de línea */
+#cambiarLinea{margin:16px 0 2px}
+.cambiar-tit{margin:0;font-size:11.5px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gris)}
+#cambiarLinea .chips{padding-top:9px}
+body[data-vista="5"] .cambiar-tit{color:#c3d2e8}
+
+/* iPad horizontal: dos columnas con tarjetas contenidas */
+@media(max-width:1024px) and (min-width:901px){
+  .busca{grid-template-columns:298px 1fr;gap:20px}
+  .busca-izq{padding:22px}
+  .busca .linea-card img{width:88px}
+  .busca .linea-txt{padding:12px 13px;gap:8px}
+  .busca .linea-txt h3{font-size:15px}
+  .busca .linea-flecha{width:34px;height:34px}
+}
+/* iPad vertical y móvil: buscador primero, líneas debajo */
+@media(max-width:900px){
+  .busca{grid-template-columns:1fr;gap:14px}
+  .busca-izq{padding:22px}
+  .ver-todos{width:auto;align-self:flex-start;padding:13px 22px}
+  .busca-izq .row-between{flex-direction:row;align-items:center;margin-top:0;padding-top:14px}
+  .busca .linea-card img{width:110px}
+}
+@media(max-width:767px){
+  .busca-sec{padding-top:22px}
+  .busca-izq{padding:19px;border-radius:20px}
+  .busca-izq .seccion-sub{margin-bottom:14px}
+  .busca .linea-card img{width:76px}
+  .resultados-cab .btn{padding:12px 17px;font-size:14px}
+}
+/* Móvil: botón grande a todo el ancho; tarjetas verticales de la V9 */
+@media(max-width:600px){
+  .ver-todos,body.buscando .ver-todos{width:100%;padding:15px 20px}
+  .busca .linea-card img{width:100%}
+  .busca-izq .orden-wrap span{display:inline}
+}
