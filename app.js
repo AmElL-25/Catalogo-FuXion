@@ -6,6 +6,16 @@ const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`
 let carrito={}; try{carrito=JSON.parse(localStorage.getItem("yoss-carrito")||"{}")}catch(e){carrito={}}
 // carrito: {id:{cant, nota}}
 let catActiva=-1;
+let vistaLinea=-1; // -1 = inicio/catálogo general · 0-5 = página temática de la línea
+const LINEA_SLUGS=["sistema-base","inmunologica","control-de-peso","anti-edad","vigor-mental","sport-pro-edition"];
+const LINEA_DESC=[
+ "Bebidas funcionales, fibras, proteínas y minis para tu rutina de todos los días, en presentaciones para la casa y para llevar.",
+ "Tés y cafés con ganoderma y la línea de defensas del catálogo, en sticks y sobres listos para preparar.",
+ "Tés, cafés, proteínas y programas de 14 días, con opciones mini para empezar de a pocos.",
+ "La línea más delicada del catálogo: bebidas en sticks para tu rutina de cuidado personal, mañana y noche.",
+ "Enfoque, memoria, descanso y energía mental: la línea Vigor Mental junto a Limitlex, en sticks, spray y snacks.",
+ "Antes, durante y después de entrenar: bebidas sport y proteínas Pro Edition, en caja, mini y pote."
+];
 const guardar=()=>localStorage.setItem("yoss-carrito",JSON.stringify(carrito));
 const unidades=()=>Object.values(carrito).reduce((a,i)=>a+i.cant,0);
 const total=()=>Object.entries(carrito).reduce((a,[id,i])=>a+PRODUCTOS[id].precio*i.cant,0);
@@ -13,6 +23,10 @@ const total=()=>Object.entries(carrito).reduce((a,[id,i])=>a+PRODUCTOS[id].preci
 const refImg=p=>(typeof REFERENCIALES!=="undefined" && REFERENCIALES[p.id]) || p.img;
 const lineaImg=i=>(typeof LINEA_IMG!=="undefined" && LINEA_IMG[i]) || (PRODUCTOS.find(p=>p.cat===i)||{}).img || "";
 const respaldo=p=>`onerror="this.onerror=null;this.src='${p.img}'"`;
+// Foto exacta limpia/recortada (encuadres.js) cuando la de la referencia trae defectos
+// o la presentación vendida se ve diminuta; si no, la foto de la referencia.
+const fotoProd=p=>(typeof FOTO_EXACTA!=="undefined" && FOTO_EXACTA[p.id]) || p.img;
+const esMarco=p=>typeof REF_MARCO!=="undefined" && REF_MARCO.includes(p.id);
 const icoFlecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function setCant(id,cant,nota){
@@ -28,7 +42,7 @@ function control(p){
 function tarjeta(p){
   return `<article class="card" data-linea="${p.cat}">
     <div class="card-foto" data-ver="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.nombre)}">
-      <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">
+      <img src="${fotoProd(p)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">
       <span class="card-ver">Ver producto</span>
     </div>
     <div class="body"><span class="marca">FUXION</span>
@@ -49,17 +63,17 @@ function pintarLineas(){
 }
 function pintarChips(){
   const conteos=CATEGORIAS.map((_,i)=>PRODUCTOS.filter(p=>p.cat===i).length);
-  $("#chips").innerHTML=`<button class="chip ${catActiva===-1?"activa":""}" data-cat="-1"><i></i>Todos <small>${PRODUCTOS.length}</small></button>`+
-    CATEGORIAS.map((c,i)=>`<button class="chip ${catActiva===i?"activa":""}" data-linea="${i}" data-cat="${i}"><i></i>${esc(c)} <small>${conteos[i]}</small></button>`).join("");
+  $("#chips").innerHTML=`<button class="chip ${vistaLinea===-1?"activa":""}" data-cat="-1"><i></i>Todos <small>${PRODUCTOS.length}</small></button>`+
+    CATEGORIAS.map((c,i)=>`<button class="chip ${vistaLinea===i?"activa":""}" data-linea="${i}" data-cat="${i}"><i></i>${esc(c)} <small>${conteos[i]}</small></button>`).join("");
 }
 function pintar(){
   pintarChips();
   const q=norm($("#q").value.trim()), orden=$("#orden").value;
-  let lista=PRODUCTOS.filter(p=>(catActiva===-1||p.cat===catActiva)&&(!q||norm(p.nombre+" "+p.presentacion+" "+p.categoria).includes(q)));
-  $("#conteo").textContent=lista.length?`Mostrando ${lista.length} de ${PRODUCTOS.length} productos`:"Sin resultados";
+  let lista=PRODUCTOS.filter(p=>(vistaLinea===-1||p.cat===vistaLinea)&&(!q||norm(p.nombre+" "+p.presentacion+" "+p.categoria).includes(q)));
+  $("#conteo").textContent=lista.length?(vistaLinea===-1?`Mostrando ${lista.length} de ${PRODUCTOS.length} productos`:`${lista.length} producto${lista.length===1?"":"s"} en esta línea`):"Sin resultados";
   $("#sinResultados").hidden=lista.length>0;
-  if(orden!=="rec"){
-    lista=[...lista].sort((a,b)=>orden==="menor"?a.precio-b.precio:b.precio-a.precio);
+  if(orden!=="rec") lista=[...lista].sort((a,b)=>orden==="menor"?a.precio-b.precio:b.precio-a.precio);
+  if(vistaLinea!==-1||orden!=="rec"||q){
     $("#catalogo").innerHTML=lista.length?`<section class="cat"><div class="grid">${lista.map(tarjeta).join("")}</div></section>`:"";
     return;
   }
@@ -69,9 +83,46 @@ function pintar(){
       <div class="cat-cab"><img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${respaldo(items[0])}>
         <div class="cat-cab-txt"><small>FuXion · Línea ${i+1} de 6</small><h2>${esc(c)}</h2>
         <p>${items.length} producto${items.length===1?"":"s"} · precios en soles</p></div>
+        <button class="cat-ir" data-ir-linea="${i}">Ver la línea ${icoFlecha}</button>
         <div class="cat-n"><strong>${items.length}</strong><span>Productos</span></div>
       </div><div class="grid">${items.map(tarjeta).join("")}</div></section>`;
   }).join("");
+}
+// ---- Páginas temáticas por línea (?linea=slug) ----
+function pintarVistaLinea(){
+  const v=$("#vistaLinea");
+  if(vistaLinea===-1){v.hidden=true;v.innerHTML="";return;}
+  const i=vistaLinea, n=PRODUCTOS.filter(p=>p.cat===i).length;
+  v.hidden=false; v.dataset.linea=i;
+  v.innerHTML=`<div class="linea-hero">
+    <div class="linea-hero-txt">
+      <button class="volver" data-volver><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Volver al catálogo</button>
+      <p class="kicker">FuXion · Línea ${i+1} de 6</p>
+      <h1>${esc(CATEGORIAS[i])}</h1>
+      <p class="linea-desc">${LINEA_DESC[i]}</p>
+      <ul class="hero-datos linea-datos"><li><strong>${n}</strong> productos</li><li>Precios en soles</li><li>Pedido por WhatsApp</li></ul>
+      <nav class="linea-otras" aria-label="Otras líneas">${CATEGORIAS.map((c,j)=>j===i?"":`<button data-ir-linea="${j}">${esc(c)}</button>`).join("")}</nav>
+    </div>
+    <div class="linea-hero-foto"><img src="${lineaImg(i)}" alt="${esc(CATEGORIAS[i])} FuXion"></div>
+  </div>`;
+}
+function aplicarVista(){
+  const enLinea=vistaLinea!==-1;
+  document.body.classList.toggle("en-linea",enLinea);
+  if(enLinea) document.body.dataset.vista=vistaLinea; else delete document.body.dataset.vista;
+  ["heroSec","franjaSec","lineas","pasosSec"].forEach(id=>{const el=document.getElementById(id); if(el) el.hidden=enLinea;});
+  pintarVistaLinea(); pintar();
+}
+function irLinea(i,empujar=true){
+  vistaLinea=i; catActiva=i; $("#q").value="";
+  if(empujar) history.pushState(null,"","?linea="+LINEA_SLUGS[i]);
+  aplicarVista(); window.scrollTo({top:0,behavior:"instant"});
+}
+function irInicio(empujar=true,alCatalogo=false){
+  vistaLinea=-1; catActiva=-1; $("#q").value="";
+  if(empujar) history.pushState(null,"",location.pathname);
+  aplicarVista();
+  if(alCatalogo) $("#categorias").scrollIntoView({behavior:"smooth"}); else window.scrollTo({top:0,behavior:"instant"});
 }
 function actualizarBarra(){
   const u=unidades(), b=$("#badge");
@@ -89,21 +140,23 @@ function abrir(html,clase){
   m.querySelector(".modal-scroll").scrollTop=0;
   $("#cerrar").onclick=cerrar;
 }
-function cerrar(){$("#overlay").hidden=true;document.body.style.overflow="";if(location.search)history.replaceState(null,"",location.pathname);}
+function cerrar(){$("#overlay").hidden=true;document.body.style.overflow="";
+  const destino=vistaLinea===-1?location.pathname:"?linea="+LINEA_SLUGS[vistaLinea];
+  if(location.search||vistaLinea!==-1) history.replaceState(null,"",destino);}
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")cerrar()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#overlay").hidden)cerrar()});
 
 function verProducto(p){
-  history.replaceState(null,"","?ver="+p.slug);
+  history.replaceState(null,"",(vistaLinea===-1?"?":"?linea="+LINEA_SLUGS[vistaLinea]+"&")+"ver="+p.slug);
   let cant=carrito[p.id]?.cant||1;
   const rel=PRODUCTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
   abrir(`<div data-linea="${p.cat}">
     <div class="detalle-top">
-      <div class="detalle-hero">
+      <div class="detalle-hero${esMarco(p)?" marco":""}">
         <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" ${respaldo(p)}>
         <span class="detalle-linea-tag">${esc(p.categoria)}</span>
-        <figure class="detalle-exacta"><img src="${p.img}" alt="Foto del producto ${esc(p.nombre)}">
-          <figcaption>Foto del producto</figcaption></figure>
+        <figure class="detalle-exacta"><img src="${fotoProd(p)}" alt="Foto del producto ${esc(p.nombre)}">
+          <figcaption>${esc(p.presentacion.replace(/^FuXion( Sport)? /,""))}</figcaption></figure>
       </div>
       <div class="detalle-info">
         <span class="detalle-chip"><i></i>FuXion · ${esc(p.categoria)}</span>
@@ -129,7 +182,7 @@ function verProducto(p){
       </div>
     </div>
     ${rel.length?`<div class="detalle-rel"><h3>De la misma <em>línea</em></h3>
-      <div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><span class="rel-foto"><img src="${r.img}" alt="" loading="lazy"></span><b>${esc(r.nombre)}</b><span>${soles(r.precio)}</span></button>`).join("")}</div></div>`:""}
+      <div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><span class="rel-foto"><img src="${fotoProd(r)}" alt="" loading="lazy"></span><b>${esc(r.nombre)}</b><span>${soles(r.precio)}</span></button>`).join("")}</div></div>`:""}
   </div>`,"detalle-modal");
   const upd=()=>{$("#mCant").textContent=cant;$("#mSub").textContent=soles(p.precio*cant)};
   $("#mMenos").onclick=()=>{cant=Math.max(1,cant-1);upd()};
@@ -166,7 +219,7 @@ function verCarrito(){
     <h2>Tu pedido está <em>vacío</em></h2><p class="muted">Todavía no agregaste productos. Recorre las 6 líneas y elige los tuyos.</p>
     <button class="btn verde" style="margin-top:14px" onclick="document.querySelector('#cerrar').click()">Ver catálogo</button></div></div>`);return;}
   const items=Object.entries(carrito).map(([id,i])=>{const p=PRODUCTOS[id];return `<div class="item" data-linea="${p.cat}">
-    <span class="item-foto"><img src="${p.img}" alt=""></span><div class="info"><span class="marca">${esc(p.categoria).toUpperCase()}</span><h4>${esc(p.nombre)}</h4>
+    <span class="item-foto"><img src="${fotoProd(p)}" alt=""></span><div class="info"><span class="marca">${esc(p.categoria).toUpperCase()}</span><h4>${esc(p.nombre)}</h4>
     <small class="muted">${esc(p.presentacion)}${i.nota?" · "+esc(i.nota):""}</small>
     <div class="stepper"><button data-cmenos="${id}" aria-label="Quitar uno">−</button><b>${i.cant}</b><button data-cmas="${id}" aria-label="Agregar uno">+</button></div>
     <button class="quitar" data-quitar="${id}">Quitar del pedido</button></div>
@@ -223,18 +276,19 @@ function verCarrito(){
 }
 // ---- Eventos ----
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-ir-linea]"); if(!t) return;
-  if(t.dataset.irLinea!==undefined){catActiva=+t.dataset.irLinea;$("#q").value="";pintar();$("#categorias").scrollIntoView({behavior:"smooth"});return;}
+  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-ir-linea],[data-volver]"); if(!t) return;
+  if(t.hasAttribute("data-volver")){irInicio(true,true);return;}
+  if(t.dataset.irLinea!==undefined){irLinea(+t.dataset.irLinea);return;}
   if(t.dataset.pagar!==undefined&&t.hasAttribute("data-pagar")){e.preventDefault();verPagar();return;}
-  if(t.dataset.cat!==undefined){catActiva=+t.dataset.cat;pintar();return;}
+  if(t.dataset.cat!==undefined){const c=+t.dataset.cat; c===-1?irInicio(true,true):irLinea(c); return;}
   if(t.dataset.add!==undefined){setCant(+t.dataset.add,1);return;}
   if(t.dataset.mas!==undefined){setCant(+t.dataset.mas,carrito[t.dataset.mas].cant+1);return;}
   if(t.dataset.menos!==undefined){setCant(+t.dataset.menos,carrito[t.dataset.menos].cant-1);return;}
   if(t.dataset.ver!==undefined) verProducto(PRODUCTOS[t.dataset.ver]);
 });
-$("#q").addEventListener("input",pintar);
+$("#q").addEventListener("input",()=>{if(vistaLinea===-1) catActiva=-1; pintar();});
 $("#orden").addEventListener("change",pintar);
-$("#limpiar").onclick=()=>{$("#q").value="";catActiva=-1;pintar()};
+$("#limpiar").onclick=()=>{vistaLinea===-1?($("#q").value="",pintar()):irInicio(true,true)};
 $("#btnBuscar").onclick=()=>{$("#categorias").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#q").focus(),350)};
 $("#btnCarrito").onclick=verCarrito;
 $("#barraPedido").onclick=verCarrito;
@@ -242,6 +296,21 @@ const saludo=waLink("Hola Yoss, vi tu catálogo FuXion y quiero hacerte una cons
 $("#waHeader").href=saludo; $("#waFloat").href=saludo; $("#waHero").href=saludo;
 $("#waContacto").href=saludo; $("#waContacto").textContent=CONFIG.whatsappVisible;
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card-foto[data-ver]")){e.preventDefault();verProducto(PRODUCTOS[e.target.dataset.ver])}});
-pintarLineas(); pintar(); actualizarBarra();
-const slug=new URLSearchParams(location.search).get("ver");
-if(slug){const p=PRODUCTOS.find(x=>x.slug===slug); if(p) verProducto(p);}
+function desdeURL(){
+  const par=new URLSearchParams(location.search);
+  const li=LINEA_SLUGS.indexOf(par.get("linea"));
+  vistaLinea=li; catActiva=li; aplicarVista();
+  const slug=par.get("ver");
+  if(slug){const p=PRODUCTOS.find(x=>x.slug===slug); if(p) verProducto(p);} else if(!$("#overlay").hidden) cerrar();
+}
+window.addEventListener("popstate",desdeURL);
+pintarLineas(); desdeURL(); actualizarBarra();
+// En una página de línea, Inicio/Líneas/Catálogo vuelven a la vista general
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href="#inicio"],a[href="#lineas"],a[href="#categorias"]');
+  if(!a||vistaLinea===-1) return;
+  e.preventDefault();
+  const destino=a.getAttribute("href");
+  irInicio(true,false);
+  if(destino!=="#inicio") setTimeout(()=>document.querySelector(destino)?.scrollIntoView({behavior:"smooth"}),30);
+});
