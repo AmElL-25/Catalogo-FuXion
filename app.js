@@ -9,6 +9,11 @@ let catActiva=-1;
 const guardar=()=>localStorage.setItem("yoss-carrito",JSON.stringify(carrito));
 const unidades=()=>Object.values(carrito).reduce((a,i)=>a+i.cant,0);
 const total=()=>Object.entries(carrito).reduce((a,[id,i])=>a+PRODUCTOS[id].precio*i.cant,0);
+// Imágenes referenciales (referenciales.js, otro agente): siempre con respaldo a la foto exacta
+const refImg=p=>(typeof REFERENCIALES!=="undefined" && REFERENCIALES[p.id]) || p.img;
+const lineaImg=i=>(typeof LINEA_IMG!=="undefined" && LINEA_IMG[i]) || (PRODUCTOS.find(p=>p.cat===i)||{}).img || "";
+const respaldo=p=>`onerror="this.onerror=null;this.src='${p.img}'"`;
+const icoFlecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 function setCant(id,cant,nota){
   if(cant<=0) delete carrito[id];
@@ -21,23 +26,37 @@ function control(p){
   return `<div class="stepper"><button data-menos="${p.id}" aria-label="Quitar uno">−</button><b>${c}</b><button data-mas="${p.id}" aria-label="Agregar uno">+</button></div>`;
 }
 function tarjeta(p){
-  return `<article class="card">
-    <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" data-ver="${p.id}">
+  return `<article class="card" data-linea="${p.cat}">
+    <div class="card-foto" data-ver="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.nombre)}">
+      <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" decoding="async">
+      <span class="card-ver">Ver producto</span>
+    </div>
     <div class="body"><span class="marca">FUXION</span>
     <h3 data-ver="${p.id}">${esc(p.nombre)}</h3>
     <p class="pres">${esc(p.presentacion)}</p>
-    <div class="precio">${soles(p.precio)}</div>${control(p)}</div></article>`;
+    <div class="precio"><small>PRECIO</small>${soles(p.precio)}</div>${control(p)}</div></article>`;
+}
+function pintarLineas(){
+  $("#lineasGrid").innerHTML=CATEGORIAS.map((c,i)=>{
+    const n=PRODUCTOS.filter(p=>p.cat===i).length;
+    const primero=PRODUCTOS.find(p=>p.cat===i);
+    return `<button class="linea-card" data-linea="${i}" data-ir-linea="${i}" aria-label="Ver ${esc(c)}, ${n} productos">
+      <img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${primero?respaldo(primero):""}>
+      <span class="linea-punto">${n} productos</span>
+      <span class="linea-txt"><h3><small>Línea ${i+1} de 6</small>${esc(c)}</h3>
+      <span class="linea-flecha">${icoFlecha}</span></span></button>`;
+  }).join("");
 }
 function pintarChips(){
   const conteos=CATEGORIAS.map((_,i)=>PRODUCTOS.filter(p=>p.cat===i).length);
-  $("#chips").innerHTML=`<button class="chip ${catActiva===-1?"activa":""}" data-cat="-1">Todos <small>${PRODUCTOS.length}</small></button>`+
-    CATEGORIAS.map((c,i)=>`<button class="chip ${catActiva===i?"activa":""}" data-cat="${i}">${esc(c)} <small>${conteos[i]}</small></button>`).join("");
+  $("#chips").innerHTML=`<button class="chip ${catActiva===-1?"activa":""}" data-cat="-1"><i></i>Todos <small>${PRODUCTOS.length}</small></button>`+
+    CATEGORIAS.map((c,i)=>`<button class="chip ${catActiva===i?"activa":""}" data-linea="${i}" data-cat="${i}"><i></i>${esc(c)} <small>${conteos[i]}</small></button>`).join("");
 }
 function pintar(){
   pintarChips();
   const q=norm($("#q").value.trim()), orden=$("#orden").value;
   let lista=PRODUCTOS.filter(p=>(catActiva===-1||p.cat===catActiva)&&(!q||norm(p.nombre+" "+p.presentacion+" "+p.categoria).includes(q)));
-  $("#conteo").textContent=`${lista.length} producto${lista.length===1?"":"s"}`;
+  $("#conteo").textContent=lista.length?`Mostrando ${lista.length} de ${PRODUCTOS.length} productos`:"Sin resultados";
   $("#sinResultados").hidden=lista.length>0;
   if(orden!=="rec"){
     lista=[...lista].sort((a,b)=>orden==="menor"?a.precio-b.precio:b.precio-a.precio);
@@ -46,18 +65,30 @@ function pintar(){
   }
   $("#catalogo").innerHTML=CATEGORIAS.map((c,i)=>{
     const items=lista.filter(p=>p.cat===i); if(!items.length) return "";
-    return `<section class="cat"><h2>FuXion · ${esc(c)}</h2><p class="n">${items.length} productos</p><div class="grid">${items.map(tarjeta).join("")}</div></section>`;
+    return `<section class="cat" data-linea="${i}">
+      <div class="cat-cab"><img src="${lineaImg(i)}" alt="" loading="lazy" decoding="async" ${respaldo(items[0])}>
+        <div class="cat-cab-txt"><small>FuXion · Línea ${i+1} de 6</small><h2>${esc(c)}</h2>
+        <p>${items.length} producto${items.length===1?"":"s"} · precios en soles</p></div>
+        <div class="cat-n"><strong>${items.length}</strong><span>Productos</span></div>
+      </div><div class="grid">${items.map(tarjeta).join("")}</div></section>`;
   }).join("");
 }
 function actualizarBarra(){
   const u=unidades(), b=$("#badge");
   b.hidden=!u; b.textContent=u;
   const barra=$("#barraPedido");
-  barra.hidden=!u;
+  barra.hidden=!u; document.body.classList.toggle("con-pedido",!!u);
   if(u) barra.textContent=`Ver pedido · ${u} producto${u===1?"":"s"} · ${soles(total())}`;
 }
 // ---- Modales ----
-function abrir(html){$("#modal").innerHTML=`<button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>`+html;$("#overlay").hidden=false;document.body.style.overflow="hidden";$("#cerrar").onclick=cerrar;}
+function abrir(html,clase){
+  const m=$("#modal");
+  m.className="modal"+(clase?" "+clase:"");
+  m.innerHTML=`<button class="cerrar" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="modal-scroll">${html}</div>`;
+  $("#overlay").hidden=false;document.body.style.overflow="hidden";
+  m.querySelector(".modal-scroll").scrollTop=0;
+  $("#cerrar").onclick=cerrar;
+}
 function cerrar(){$("#overlay").hidden=true;document.body.style.overflow="";if(location.search)history.replaceState(null,"",location.pathname);}
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")cerrar()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#overlay").hidden)cerrar()});
@@ -66,44 +97,82 @@ function verProducto(p){
   history.replaceState(null,"","?ver="+p.slug);
   let cant=carrito[p.id]?.cant||1;
   const rel=PRODUCTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
-  abrir(`<img class="hero-img" src="${p.img}" alt="${esc(p.nombre)}">
-    <p class="marca" style="margin-top:16px">FUXION · ${esc(p.categoria).toUpperCase()}</p>
-    <h2 style="margin:6px 0">${esc(p.nombre)}</h2>
-    <p class="muted">${esc(p.presentacion)}</p>
-    <div class="precio" style="font-size:28px">${soles(p.precio)}</div>
-    <label class="f">Comentario (opcional)<input id="notaProd" placeholder="Ej.: es para regalo, lo necesito esta semana…" value="${esc(carrito[p.id]?.nota||"")}"></label>
-    <div class="stepper" style="max-width:200px;margin:14px 0"><button id="mMenos">−</button><b id="mCant">${cant}</b><button id="mMas">+</button></div>
-    <p>Subtotal: <strong id="mSub">${soles(p.precio*cant)}</strong></p>
-    <button class="btn verde" id="mAgregar" style="width:100%">Agregar al pedido</button>
-    <p style="text-align:center"><button class="quitar" id="compartir" style="color:#145c3a">Copiar enlace de este producto</button></p>
-    <h3>De la misma línea</h3><div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><img src="${r.img}" alt="">${esc(r.nombre)}<br><strong>${soles(r.precio)}</strong></button>`).join("")}</div>`);
+  abrir(`<div data-linea="${p.cat}">
+    <div class="detalle-top">
+      <div class="detalle-hero">
+        <img src="${refImg(p)}" alt="${esc(p.nombre)} FuXion" ${respaldo(p)}>
+        <span class="detalle-linea-tag">${esc(p.categoria)}</span>
+        <figure class="detalle-exacta"><img src="${p.img}" alt="Foto del producto ${esc(p.nombre)}">
+          <figcaption>Foto del producto</figcaption></figure>
+      </div>
+      <div class="detalle-info">
+        <span class="detalle-chip"><i></i>FuXion · ${esc(p.categoria)}</span>
+        <h2>${esc(p.nombre)}</h2>
+        <p class="detalle-pres">${esc(p.presentacion)}</p>
+        <div class="detalle-precio"><strong>${soles(p.precio)}</strong><span>Precio en soles</span></div>
+        <div class="detalle-datos">
+          <div><small>Presentación</small><b>${esc(p.presentacion)}</b></div>
+          <div><small>Entrega</small><b>Cajamarca · Envíos a nivel nacional</b></div>
+          <div><small>Pedido</small><b>Por WhatsApp, directo con Yoss</b></div>
+          <div><small>Pago</small><b>Yape, al confirmar tu pedido</b></div>
+        </div>
+        <label class="f">Comentario (opcional)<input id="notaProd" placeholder="Ej.: es para regalo, lo necesito esta semana…" value="${esc(carrito[p.id]?.nota||"")}"></label>
+        <div class="cant-fila">
+          <div class="stepper"><button id="mMenos" aria-label="Quitar uno">−</button><b id="mCant">${cant}</b><button id="mMas" aria-label="Agregar uno">+</button></div>
+          <div class="subtotal"><small>Subtotal</small><strong id="mSub">${soles(p.precio*cant)}</strong></div>
+        </div>
+        <div class="detalle-acciones">
+          <button class="agregar" id="mAgregar">Agregar al pedido</button>
+          <button class="btn-enlace" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg><span>Copiar enlace de este producto</span></button>
+        </div>
+        <p class="detalle-nota">La foto grande es referencial; el producto que recibes es el de la tarjeta blanca. Disponibilidad y costo de envío se confirman por WhatsApp antes de pagar.</p>
+      </div>
+    </div>
+    ${rel.length?`<div class="detalle-rel"><h3>De la misma <em>línea</em></h3>
+      <div class="rel">${rel.map(r=>`<button data-rel="${r.id}"><span class="rel-foto"><img src="${r.img}" alt="" loading="lazy"></span><b>${esc(r.nombre)}</b><span>${soles(r.precio)}</span></button>`).join("")}</div></div>`:""}
+  </div>`,"detalle-modal");
   const upd=()=>{$("#mCant").textContent=cant;$("#mSub").textContent=soles(p.precio*cant)};
   $("#mMenos").onclick=()=>{cant=Math.max(1,cant-1);upd()};
   $("#mMas").onclick=()=>{cant++;upd()};
   $("#mAgregar").onclick=()=>{setCant(p.id,cant,$("#notaProd").value.trim());cerrar()};
-  $("#compartir").onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent="¡Enlace copiado!"}catch(_){e.target.textContent=location.href}};
+  $("#compartir").onclick=async e=>{const t=e.currentTarget.querySelector("span");try{await navigator.clipboard.writeText(location.href);t.textContent="¡Enlace copiado!"}catch(_){t.textContent=location.href}};
   document.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>verProducto(PRODUCTOS[b.dataset.rel]));
 }
 function verPagar(){
-  abrir(`<h2>Cómo pagar</h2>
-    <p>Pago solo por <strong>Yape</strong>, después de que Yoss confirme tu pedido y el costo de envío por WhatsApp.</p>
-    <div class="yape-num">${CONFIG.yape}</div>
-    <p style="text-align:center">Titular: <strong>${esc(CONFIG.yapeTitular)}</strong></p>
-    <button class="btn verde" id="copiarYape" style="width:100%">Copiar número</button>
-    <p></p>
-    <a class="btn wa-btn" target="_blank" rel="noopener" href="${waLink(`Hola Yoss, ya pagué por Yape al ${CONFIG.yape} (${CONFIG.yapeTitular}). Te envío la captura de mi pedido FuXion.`)}">Ya pagué · Avisar por WhatsApp</a>
-    <p class="aviso">Precios en soles (S/). Disponibilidad y costo de envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea.</p>`);
+  abrir(`<div class="modal-cuerpo">
+    <p class="kicker">Pago simple</p>
+    <h2>Cómo <em>pagar</em></h2>
+    <p class="muted">Pago solo por <strong>Yape</strong>, y recién después de que Yoss confirme tu pedido y el costo de envío por WhatsApp.</p>
+    <div class="yape-card"><small>Yape</small>
+      <div class="yape-num">${CONFIG.yape}</div>
+      <p>Titular: <strong>${esc(CONFIG.yapeTitular)}</strong></p>
+    </div>
+    <ol class="pago-pasos">
+      <li>Envía tu pedido por WhatsApp desde este catálogo.</li>
+      <li>Yoss te confirma disponibilidad, envío y el total.</li>
+      <li>Yapeas al número de arriba y le mandas la captura.</li>
+    </ol>
+    <div class="detalle-acciones">
+      <button class="btn verde" id="copiarYape" style="width:100%">Copiar número de Yape</button>
+      <a class="btn wa-btn" target="_blank" rel="noopener" href="${waLink(`Hola Yoss, ya pagué por Yape al ${CONFIG.yape} (${CONFIG.yapeTitular}). Te envío la captura de mi pedido FuXion.`)}">Ya pagué · Avisar por WhatsApp</a>
+    </div>
+    <p class="aviso" style="margin-top:18px">Precios en soles (S/). Disponibilidad y costo de envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea.</p>
+  </div>`);
   $("#copiarYape").onclick=async e=>{try{await navigator.clipboard.writeText(CONFIG.yape);e.target.textContent="¡Número copiado!"}catch(_){}};
 }
 function verCarrito(){
-  if(!unidades()){abrir(`<h2>Tu pedido</h2><p class="muted">Todavía no agregaste productos.</p><button class="btn verde" onclick="document.querySelector('#cerrar').click()">Ver catálogo</button>`);return;}
-  const items=Object.entries(carrito).map(([id,i])=>{const p=PRODUCTOS[id];return `<div class="item">
-    <img src="${p.img}" alt=""><div class="info"><h4>${esc(p.nombre)}</h4>
+  if(!unidades()){abrir(`<div class="modal-cuerpo"><div class="vacio-modal">
+    <span class="empty-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
+    <h2>Tu pedido está <em>vacío</em></h2><p class="muted">Todavía no agregaste productos. Recorre las 6 líneas y elige los tuyos.</p>
+    <button class="btn verde" style="margin-top:14px" onclick="document.querySelector('#cerrar').click()">Ver catálogo</button></div></div>`);return;}
+  const items=Object.entries(carrito).map(([id,i])=>{const p=PRODUCTOS[id];return `<div class="item" data-linea="${p.cat}">
+    <span class="item-foto"><img src="${p.img}" alt=""></span><div class="info"><span class="marca">${esc(p.categoria).toUpperCase()}</span><h4>${esc(p.nombre)}</h4>
     <small class="muted">${esc(p.presentacion)}${i.nota?" · "+esc(i.nota):""}</small>
-    <div class="stepper" style="max-width:150px;margin-top:8px"><button data-cmenos="${id}">−</button><b>${i.cant}</b><button data-cmas="${id}">+</button></div>
-    <button class="quitar" data-quitar="${id}">Quitar</button></div>
-    <strong>${soles(p.precio*i.cant)}</strong></div>`}).join("");
-  abrir(`<h2>Tu pedido</h2>${items}
+    <div class="stepper"><button data-cmenos="${id}" aria-label="Quitar uno">−</button><b>${i.cant}</b><button data-cmas="${id}" aria-label="Agregar uno">+</button></div>
+    <button class="quitar" data-quitar="${id}">Quitar del pedido</button></div>
+    <span class="item-precio">${soles(p.precio*i.cant)}</span></div>`}).join("");
+  abrir(`<div class="modal-cuerpo"><p class="kicker">Yoss · FuXion</p><h2>Tu <em>pedido</em></h2>
+    <p class="muted" style="margin-top:0">${unidades()} producto${unidades()===1?"":"s"} · se envía por WhatsApp, sin cargos en línea.</p>${items}
     <fieldset><legend>Entrega</legend>
       <div class="radio">
         <label><input type="radio" name="entrega" value="Recoger en Cajamarca" checked> Recoger<br><small class="muted">Cajamarca</small></label>
@@ -122,10 +191,10 @@ function verCarrito(){
       <label class="f">Nota (opcional)<textarea id="nota" rows="2" placeholder="Algo que Yoss deba saber de tu pedido"></textarea></label>
     </fieldset>
     <div class="total"><span>Subtotal</span><span>${soles(total())}</span></div>
-    <div class="total" style="border-top:1px solid #e7eee7"><span>Total (sin envío)</span><span>${soles(total())}</span></div>
+    <div class="total grande"><span>Total (sin envío)</span><span>${soles(total())}</span></div>
     <p class="aviso">Precios en soles (S/). Disponibilidad y envío sujetos a confirmación por WhatsApp. No se realiza ningún cargo en línea. Pago por Yape ${CONFIG.yape} (${esc(CONFIG.yapeTitular)}) cuando Yoss confirme tu pedido.</p>
     <p class="error" id="error"></p>
-    <button class="btn wa-btn" id="enviar">Enviar pedido por WhatsApp</button>`);
+    <button class="btn wa-btn" id="enviar" style="padding:18px;font-size:16px">Enviar pedido por WhatsApp</button></div>`);
   document.querySelectorAll("[data-cmas]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.cmas,carrito[b.dataset.cmas].cant+1);verCarrito()});
   document.querySelectorAll("[data-cmenos]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.cmenos,carrito[b.dataset.cmenos].cant-1);verCarrito()});
   document.querySelectorAll("[data-quitar]").forEach(b=>b.onclick=()=>{setCant(+b.dataset.quitar,0);verCarrito()});
@@ -154,7 +223,8 @@ function verCarrito(){
 }
 // ---- Eventos ----
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar]"); if(!t) return;
+  const t=e.target.closest("[data-add],[data-mas],[data-menos],[data-ver],[data-cat],[data-pagar],[data-ir-linea]"); if(!t) return;
+  if(t.dataset.irLinea!==undefined){catActiva=+t.dataset.irLinea;$("#q").value="";pintar();$("#categorias").scrollIntoView({behavior:"smooth"});return;}
   if(t.dataset.pagar!==undefined&&t.hasAttribute("data-pagar")){e.preventDefault();verPagar();return;}
   if(t.dataset.cat!==undefined){catActiva=+t.dataset.cat;pintar();return;}
   if(t.dataset.add!==undefined){setCant(+t.dataset.add,1);return;}
@@ -171,6 +241,7 @@ $("#barraPedido").onclick=verCarrito;
 const saludo=waLink("Hola Yoss, vi tu catálogo FuXion y quiero hacerte una consulta.");
 $("#waHeader").href=saludo; $("#waFloat").href=saludo; $("#waHero").href=saludo;
 $("#waContacto").href=saludo; $("#waContacto").textContent=CONFIG.whatsappVisible;
-pintar(); actualizarBarra();
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".card-foto[data-ver]")){e.preventDefault();verProducto(PRODUCTOS[e.target.dataset.ver])}});
+pintarLineas(); pintar(); actualizarBarra();
 const slug=new URLSearchParams(location.search).get("ver");
 if(slug){const p=PRODUCTOS.find(x=>x.slug===slug); if(p) verProducto(p);}
