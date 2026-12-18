@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoss · Catálogo FuXion — Cajamarca, envíos a nivel nacional</title>
+<meta name="description" content="Catálogo FuXion de Yoss: 62 productos en 6 líneas, precios en soles, pedido por WhatsApp y pago con Yape. Cajamarca, Perú · Envíos a nivel nacional.">
+<meta property="og:title" content="Yoss · Catálogo FuXion">
+<meta property="og:description" content="62 productos FuXion. Pide por WhatsApp, paga con Yape. Cajamarca, Perú · Envíos a nivel nacional.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23145c3a'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#inicio"><span class="logo">Y</span><span><strong>Yoss</strong><small>FUXION</small></span></a>
+  <nav>
+    <a href="#inicio">Inicio</a><a href="#categorias">Categorías</a>
+    <a href="#" data-pagar>Cómo pagar</a><a href="#contacto">Contacto</a>
+  </nav>
+  <div class="h-actions">
+    <button class="icon-btn" id="btnBuscar" aria-label="Buscar">⌕</button>
+    <a class="icon-btn wa" id="waHeader" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+    <button class="icon-btn" id="btnCarrito" aria-label="Ver pedido">🛍<span id="badge" hidden>0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">CATÁLOGO FUXION</p>
+      <h1>Hola, soy Yoss</h1>
+      <p class="sub">62 productos FuXion en 6 líneas. Elige los tuyos, envíame tu pedido por WhatsApp y te confirmo disponibilidad y envío.</p>
+      <p class="loc">📍 Cajamarca, Perú · Envíos a nivel nacional</p>
+      <div class="hero-cta">
+        <a class="btn blanco" href="#categorias">Ver catálogo</a>
+        <a class="btn wa-hero" id="waHero" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn outline" data-pagar>Paga con Yape · Cómo pagar</button>
+      </div>
+      <div class="hero-productos" aria-label="Productos FuXion destacados">
+        <figure><img src="https://blbqntnhoegheifeywvx.supabase.co/storage/v1/object/public/catalogo-imagenes/19831933-0020-40c9-8b54-8ccb3d2f8b17/productos/1797291785702-fxfloraliv28.jpg" alt="Flora Liv FuXion"><figcaption>Flora Liv</figcaption></figure>
+        <figure><img src="https://blbqntnhoegheifeywvx.supabase.co/storage/v1/object/public/catalogo-imagenes/19831933-0020-40c9-8b54-8ccb3d2f8b17/productos/1797291802735-fxprunex1dp28.jpg" alt="Prunex 1 FuXion"><figcaption>Prunex 1</figcaption></figure>
+        <figure><img src="https://blbqntnhoegheifeywvx.supabase.co/storage/v1/object/public/catalogo-imagenes/19831933-0020-40c9-8b54-8ccb3d2f8b17/productos/1797291803283-fxthermot3dp28.jpg" alt="Thermo T3 FuXion"><figcaption>Thermo T3</figcaption></figure>
+        <figure><img src="https://blbqntnhoegheifeywvx.supabase.co/storage/v1/object/public/catalogo-imagenes/19831933-0020-40c9-8b54-8ccb3d2f8b17/productos/1797291804188-fxvitaxtradp28.jpg" alt="Vita Xtra T+ FuXion"><figcaption>Vita Xtra T+</figcaption></figure>
+        <figure><img src="https://blbqntnhoegheifeywvx.supabase.co/storage/v1/object/public/catalogo-imagenes/19831933-0020-40c9-8b54-8ccb3d2f8b17/productos/1797291803265-fxveraplus28.jpg" alt="Vera+ FuXion"><figcaption>Vera+</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools" id="categorias">
+    <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar producto, presentación o línea…" autocomplete="off"></label>
+    <div class="chips" id="chips"></div>
+    <div class="row-between">
+      <p id="conteo" class="muted"></p>
+      <select id="orden" aria-label="Ordenar">
+        <option value="rec">Recomendados</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="catalogo"></div>
+  <div id="sinResultados" class="empty" hidden>
+    <h2>No encontramos ese producto</h2>
+    <p>Prueba con otro nombre o escríbeme por WhatsApp y te ayudo.</p>
+    <button class="btn verde" id="limpiar">Ver todo el catálogo</button>
+  </div>
+
+  <section class="confianza">
+    <div><span>💬</span><h3>Atención por WhatsApp</h3><p>Tu pedido llega directo a Yoss y se confirma contigo antes de pagar.</p></div>
+    <div><span>📱</span><h3>Pago claro con Yape</h3><p>Un solo número, a nombre de Yoselyn Nuñes. Sin cargos en línea.</p></div>
+    <div><span>🚚</span><h3>Envíos a nivel nacional</h3><p>Desde Cajamarca, Perú. Disponibilidad y costo de envío se confirman por WhatsApp.</p></div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <h2>Contacto</h2>
+    <p><strong>Yoss · FuXion</strong><br>Cajamarca, Perú · Envíos a nivel nacional</p>
+    <p>WhatsApp: <a id="waContacto" target="_blank" rel="noopener"></a></p>
+    <button class="btn verde" data-pagar>Cómo pagar</button>
+  </section>
+</main>
+<footer>Yoss · Catálogo FuXion — Cajamarca, Perú · Envíos a nivel nacional<br><small>Precios en soles (S/). Disponibilidad y costo de envío sujetos a confirmación por WhatsApp.</small></footer>
+
+<button id="barraPedido" hidden></button>
+<a id="waFloat" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">✆</a>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
